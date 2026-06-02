@@ -1,0 +1,2902 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desi Dharbar | Premium Indian Restaurant in Northampton</title>
+  <meta name="description" content="Desi Dharbar — Northampton's finest authentic Indian restaurant. Premium organic Indian cuisine crafted with generations of tradition and passion. Order now or explore our menu." />
+  <meta property="og:title" content="Desi Dharbar | Premium Indian Restaurant in Northampton" />
+  <meta property="og:description" content="Authentic organic Indian cuisine crafted with tradition and passion at Desi Dharbar, Northampton." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <style>
+    :root {
+      --gold: #D4A017;
+      --gold-accent: #C8860A;
+      --gold-light: #f3d371;
+      --maroon: #8B1A1A;
+      --maroon-deep: #5C0A0A;
+      --green: #1B4332;
+      --black: #0A0705;
+      --black-soft: #120E0B;
+      --black-card: rgba(18,14,11,0.85);
+      --white: #F5EDD6;
+      --white-dim: rgba(245,237,214,0.7);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Raleway', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* ─── TYPOGRAPHY ─── */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; }
+
+    .label {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── CANVAS BG ─── */
+    #spice-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+    }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,7,5,0.2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(212,160,23,0.15);
+      transition: all 0.4s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(10,7,5,0.92);
+      border-bottom-color: rgba(212,160,23,0.35);
+      box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+    }
+    .nav-logo-icon {
+      width: 44px; height: 44px;
+      display: flex; align-items: center; justify-content: center;
+      filter: drop-shadow(0 0 8px rgba(212,160,23,0.45));
+      animation: logoPulse 3s ease-in-out infinite;
+    }
+    @keyframes logoPulse {
+      0%, 100% { filter: drop-shadow(0 0 6px rgba(212,160,23,0.4)); }
+      50% { filter: drop-shadow(0 0 16px rgba(212,160,23,0.85)); }
+    }
+    .nav-logo-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--white-dim);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-family: 'Montserrat', sans-serif;
+      transition: color 0.3s ease;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 100%;
+      height: 1px;
+      background: var(--gold);
+      transition: right 0.3s ease;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { right: 0; }
+
+    .nav-cta {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-accent), var(--gold));
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.3s ease;
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(to right, transparent, rgba(255,255,255,0.4), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+    @keyframes shimmer {
+      0% { left: -100%; }
+      60%, 100% { left: 150%; }
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 8px 25px rgba(200,134,10,0.55);
+    }
+
+    .btn-outline {
+      border: 1.5px solid var(--gold-accent);
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.75rem;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+    }
+    .btn-outline:hover {
+      background: rgba(212,160,23,0.12);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(200,134,10,0.25);
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      padding: 8rem 2rem 4rem;
+      z-index: 1;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+    }
+    .hero-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(0.35) saturate(1.3);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(10,7,5,0.2) 0%,
+        rgba(139,26,26,0.15) 30%,
+        rgba(10,7,5,0.5) 70%,
+        rgba(10,7,5,0.95) 100%
+      );
+      z-index: -1;
+    }
+
+    /* Mandala watermark */
+    .mandala-watermark {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 700px;
+      opacity: 0.06;
+      animation: rotateSlow 60s linear infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+    @keyframes rotateSlow {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(212,160,23,0.15);
+      border: 1px solid rgba(212,160,23,0.4);
+      border-radius: 100px;
+      padding: 0.4rem 1.2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+      position: relative;
+      z-index: 2;
+      animation: fadeInDown 1s ease 0.2s both;
+    }
+
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 1.25rem;
+      max-width: 850px;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s cubic-bezier(0.16,1,0.3,1) 0.4s both;
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      font-weight: 300;
+      color: var(--white-dim);
+      max-width: 560px;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s cubic-bezier(0.16,1,0.3,1) 0.6s both;
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+      animation: fadeInUp 1s cubic-bezier(0.16,1,0.3,1) 0.8s both;
+    }
+
+    /* Floating royal spice accents */
+    .spice-decoration {
+      position: absolute;
+      bottom: 3rem;
+      display: flex;
+      gap: 2rem;
+      align-items: flex-end;
+      z-index: 2;
+      pointer-events: none;
+      animation: fadeIn 1s ease 1.5s both;
+    }
+    .spice-item {
+      font-size: 2rem;
+      opacity: 0.6;
+    }
+    .spice-item:nth-child(1) { animation: float1 5s ease-in-out infinite; }
+    .spice-item:nth-child(2) { animation: float1 6s ease-in-out 1s infinite; font-size: 2.8rem; opacity: 0.8; }
+    .spice-item:nth-child(3) { animation: float1 4.5s ease-in-out 0.5s infinite; }
+
+    @keyframes float1 {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(35px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-left { opacity: 0; transform: translateX(-50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-left.visible { opacity: 1; transform: none; }
+    .reveal-right { opacity: 0; transform: translateX(50px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal-right.visible { opacity: 1; transform: none; }
+
+    .delay-100 { transition-delay: 0.1s; }
+    .delay-200 { transition-delay: 0.2s; }
+    .delay-300 { transition-delay: 0.3s; }
+    .delay-400 { transition-delay: 0.4s; }
+    .delay-500 { transition-delay: 0.5s; }
+
+    /* ─── GOLD DIVIDER ─── */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .gold-divider-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .gold-divider-diamond {
+      width: 8px; height: 8px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+
+    /* ─── SECTION BASE ─── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 6rem 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      color: #fff;
+      margin-top: 0.75rem;
+    }
+
+    /* ─── STATS STRIP ─── */
+    #stats {
+      background: linear-gradient(135deg, rgba(139,26,26,0.3), rgba(27,67,50,0.2));
+      border-top: 1px solid rgba(212,160,23,0.2);
+      border-bottom: 1px solid rgba(212,160,23,0.2);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem;
+    }
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+      border-right: 1px solid rgba(212,160,23,0.15);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .stat-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--white-dim);
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── DISHES ─── */
+    #dishes { background: var(--black-soft); }
+
+    .dishes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-bottom: 3rem;
+    }
+
+    .dish-card {
+      background: var(--black-card);
+      border: 1px solid rgba(212,160,23,0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.4s ease, border-color 0.4s ease;
+      cursor: pointer;
+      position: relative;
+    }
+    .dish-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(212,160,23,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .dish-card:hover {
+      transform: translateY(-12px) rotateX(2deg);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.5), 0 0 30px rgba(212,160,23,0.2), inset 0 0 30px rgba(212,160,23,0.05);
+      border-color: rgba(212,160,23,0.5);
+    }
+    .dish-card:hover::before { opacity: 1; }
+
+    .dish-img-wrap {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+    }
+    .dish-img-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .dish-card:hover .dish-img-wrap img { transform: scale(1.08); }
+
+    .dish-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(10,7,5,0.9));
+    }
+    .dish-price-badge {
+      position: absolute;
+      top: 1rem; right: 1rem;
+      background: linear-gradient(135deg, var(--gold-accent), var(--gold));
+      color: var(--black);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 100px;
+      z-index: 2;
+    }
+
+    .dish-body {
+      padding: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+    .dish-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+      margin-bottom: 0.5rem;
+    }
+    .dish-name {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.6rem;
+      line-height: 1.2;
+    }
+    .dish-desc {
+      font-size: 0.85rem;
+      color: rgba(245,237,214,0.6);
+      line-height: 1.65;
+    }
+
+    /* 3D tilt effect */
+    .dish-card { transform-style: preserve-3d; perspective: 800px; }
+
+    /* ─── EXPERIENCE SPLIT ─── */
+    #experience {
+      background: var(--black);
+    }
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      min-height: 620px;
+      max-width: 1280px;
+      margin: 0 auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+    }
+    .experience-img {
+      position: relative;
+      overflow: hidden;
+    }
+    .experience-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75) saturate(1.2);
+      transition: transform 0.8s ease;
+    }
+    .experience-img:hover img { transform: scale(1.04); }
+    .experience-img-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to right, transparent, rgba(10,7,5,0.5));
+    }
+    .experience-content {
+      background: linear-gradient(145deg, rgba(20,12,12,0.95), rgba(10,7,5,0.98));
+      padding: 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border: 1px solid rgba(212,160,23,0.1);
+      border-left: none;
+    }
+    .experience-content h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin: 1rem 0;
+    }
+    .experience-content p {
+      color: var(--white-dim);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+    .experience-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .experience-features li {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--white-dim);
+    }
+    .experience-features li::before {
+      content: '✦';
+      color: var(--gold);
+      font-size: 0.75rem;
+    }
+
+    /* ─── MENU CATEGORIES — image-first 3D cards ─── */
+    #menu {
+      background: var(--black);
+      overflow: hidden;
+    }
+
+    /* subtle animated bg pattern */
+    #menu::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(212,160,23,0.04) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(139,26,26,0.06) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      perspective: 1400px;
+    }
+
+    /* ── The card shell (perspective container) ── */
+    .mcat-wrap {
+      perspective: 900px;
+      cursor: pointer;
+    }
+
+    .mcat-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      height: 340px;
+      transform-style: preserve-3d;
+      transition: box-shadow 0.4s ease;
+      will-change: transform;
+      border: 1px solid rgba(212,160,23,0.08);
+    }
+
+    /* full-bleed photo fills the whole card */
+    .mcat-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94),
+                  filter 0.6s ease;
+      filter: brightness(0.55) saturate(1.3);
+    }
+    .mcat-wrap:hover .mcat-img {
+      transform: scale(1.1);
+      filter: brightness(0.35) saturate(1.6);
+    }
+
+    /* multi-layer glass overlay */
+    .mcat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(10,7,5,0.96) 0%,
+        rgba(10,7,5,0.5)  45%,
+        rgba(139,26,26,0.1) 70%,
+        transparent 100%
+      );
+      transition: background 0.5s ease;
+    }
+    .mcat-wrap:hover .mcat-overlay {
+      background: linear-gradient(
+        to top,
+        rgba(10,7,5,0.98) 0%,
+        rgba(10,7,5,0.75)  50%,
+        rgba(139,26,26,0.25) 80%,
+        rgba(212,160,23,0.05) 100%
+      );
+    }
+
+    /* category pill badge top-left */
+    .mcat-badge {
+      position: absolute;
+      top: 1.1rem; left: 1.1rem;
+      background: rgba(212,160,23,0.18);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(212,160,23,0.35);
+      border-radius: 100px;
+      padding: 0.3rem 0.85rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      z-index: 3;
+      transform: translateY(0);
+      transition: transform 0.4s ease, background 0.4s ease;
+    }
+    .mcat-wrap:hover .mcat-badge {
+      background: rgba(212,160,23,0.3);
+      transform: translateY(-2px);
+    }
+
+    /* count badge top-right */
+    .mcat-count {
+      position: absolute;
+      top: 1.1rem; right: 1.1rem;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-accent), var(--gold));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: var(--black);
+      z-index: 3;
+      opacity: 0;
+      transform: scale(0.6) rotate(-15deg);
+      transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .mcat-wrap:hover .mcat-count {
+      opacity: 1;
+      transform: scale(1) rotate(0deg);
+    }
+
+    /* main text block pinned to bottom */
+    .mcat-body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 1.75rem 1.5rem 1.5rem;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    /* gold top-line that slides in on hover */
+    .mcat-line {
+      position: absolute;
+      top: 0; left: 0; right: 100%;
+      height: 2px;
+      background: linear-gradient(to right, var(--gold-accent), var(--gold-light));
+      transition: right 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+    }
+    .mcat-wrap:hover .mcat-line { right: 0; }
+
+    .mcat-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      transform: translateY(4px);
+      transition: transform 0.4s ease;
+    }
+    .mcat-wrap:hover .mcat-name { transform: translateY(0); }
+
+    .mcat-desc {
+      font-size: 0.82rem;
+      color: rgba(245,237,214,0.55);
+      line-height: 1.6;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.5s cubic-bezier(0.25,0.46,0.45,0.94),
+                  opacity 0.4s ease;
+      opacity: 0;
+    }
+    .mcat-wrap:hover .mcat-desc {
+      max-height: 80px;
+      opacity: 1;
+    }
+
+    /* animated arrow pill */
+    .mcat-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.5s 0.05s ease, opacity 0.4s 0.05s ease;
+    }
+    .mcat-cta-line {
+      height: 1px;
+      width: 0;
+      background: var(--gold);
+      transition: width 0.4s 0.1s ease;
+    }
+    .mcat-wrap:hover .mcat-cta {
+      max-height: 40px;
+      opacity: 1;
+    }
+    .mcat-wrap:hover .mcat-cta-line { width: 24px; }
+
+    /* ── glowing border on hover ── */
+    .mcat-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      box-shadow: inset 0 0 0 1px rgba(212,160,23,0);
+      transition: box-shadow 0.4s ease;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .mcat-wrap:hover .mcat-card::after {
+      box-shadow: inset 0 0 0 1.5px rgba(212,160,23,0.55),
+                  0 0 40px rgba(212,160,23,0.12);
+    }
+
+    /* ── 3D reflection sheen ── */
+    .mcat-sheen {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 2;
+      pointer-events: none;
+      border-radius: 18px;
+    }
+    .mcat-wrap:hover .mcat-sheen { opacity: 1; }
+
+    /* ─── CATERING ─── */
+    #catering {
+      position: relative;
+      overflow: hidden;
+    }
+    .catering-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .catering-bg img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.2) saturate(1.2);
+    }
+    .catering-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(92,10,10,0.7), rgba(10,7,5,0.85));
+    }
+    .catering-inner {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 7rem 2rem;
+    }
+    .catering-inner h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: #fff;
+      margin: 1rem 0;
+    }
+    .catering-inner p {
+      color: var(--white-dim);
+      font-size: 1rem;
+      line-height: 1.75;
+      margin-bottom: 2.5rem;
+    }
+    .catering-ctas { display: flex; gap: 1.25rem; justify-content: center; flex-wrap: wrap; }
+
+    /* Gold border frame for catering */
+    .gold-frame {
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(212,160,23,0.15);
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .gold-frame::before, .gold-frame::after {
+      content: '✦';
+      position: absolute;
+      color: var(--gold);
+      font-size: 1.2rem;
+      opacity: 0.5;
+    }
+    .gold-frame::before { top: -0.7rem; left: 50%; transform: translateX(-50%); }
+    .gold-frame::after { bottom: -0.7rem; left: 50%; transform: translateX(-50%); }
+
+    /* ─── SPICES MARQUEE ─── */
+    #spices-strip {
+      background: rgba(139,26,26,0.12);
+      border-top: 1px solid rgba(212,160,23,0.1);
+      border-bottom: 1px solid rgba(212,160,23,0.1);
+      overflow: hidden;
+      padding: 1rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      animation: marqueeScroll 20s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 2.5rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(212,160,23,0.7);
+      white-space: nowrap;
+    }
+    .marquee-dot {
+      width: 4px; height: 4px;
+      background: var(--gold-accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials { background: var(--black); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .testimonial-card {
+      background: rgba(20,14,14,0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(212,160,23,0.1);
+      border-radius: 12px;
+      padding: 2rem;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 1rem; left: 1.5rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      line-height: 1;
+      color: rgba(212,160,23,0.15);
+      pointer-events: none;
+    }
+    .testimonial-card:hover {
+      border-color: rgba(212,160,23,0.35);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4), 0 0 15px rgba(212,160,23,0.08);
+      transform: translateY(-4px);
+    }
+    .testimonial-stars {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+    }
+    .star { color: var(--gold); font-size: 0.9rem; }
+    .testimonial-text {
+      font-size: 0.9rem;
+      color: var(--white-dim);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      font-style: italic;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .testimonial-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-accent), var(--maroon));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .testimonial-name {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #fff;
+    }
+    .testimonial-location {
+      font-size: 0.75rem;
+      color: rgba(245,237,214,0.4);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: rgba(6,4,3,0.98);
+      border-top: 1px solid rgba(212,160,23,0.2);
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4rem 2rem 2rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+    .footer-brand-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0.75rem 0 0.5rem;
+    }
+    .footer-tagline {
+      font-size: 0.82rem;
+      color: rgba(245,237,214,0.45);
+      line-height: 1.65;
+      margin-bottom: 1.5rem;
+    }
+    .footer-social {
+      display: flex;
+      gap: 0.75rem;
+    }
+    .social-link {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      border: 1px solid rgba(212,160,23,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+    .social-link:hover {
+      background: rgba(212,160,23,0.15);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .footer-col-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .footer-links a {
+      font-size: 0.85rem;
+      color: rgba(245,237,214,0.5);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-info-item {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.83rem;
+      color: rgba(245,237,214,0.5);
+      margin-bottom: 0.65rem;
+      line-height: 1.5;
+    }
+    .footer-info-icon { color: var(--gold); flex-shrink: 0; font-size: 0.8rem; }
+    .footer-bottom {
+      border-top: 1px solid rgba(212,160,23,0.1);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .footer-copyright {
+      font-size: 0.78rem;
+      color: rgba(245,237,214,0.3);
+    }
+    .footer-crafted {
+      font-size: 0.78rem;
+      color: rgba(245,237,214,0.3);
+    }
+
+    /* ─── FLOATING SPICE PARTICLES (CSS fallback) ─── */
+    .particle-field {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .spice-particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: floatParticle var(--dur) ease-in-out var(--delay) infinite;
+      opacity: var(--op);
+    }
+    @keyframes floatParticle {
+      0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0; }
+      10% { opacity: var(--op); }
+      90% { opacity: var(--op); }
+      100% { transform: translateY(-100vh) translateX(var(--drift)) rotate(360deg); opacity: 0; }
+    }
+
+    /* ─── 3D FLOATING DISH SCENE ─── */
+    .scene-3d {
+      perspective: 1200px;
+      perspective-origin: 50% 40%;
+    }
+
+    /* ─── RESERVATION STRIP ─── */
+    #reservation-strip {
+      background: linear-gradient(135deg, var(--maroon-deep), var(--maroon), rgba(139,26,26,0.6));
+      border-top: 1px solid rgba(212,160,23,0.3);
+      border-bottom: 1px solid rgba(212,160,23,0.3);
+    }
+    .res-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .res-text h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .res-text p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.7);
+      margin-top: 0.25rem;
+    }
+
+    /* ─── SCROLL TO TOP ─── */
+    #scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--gold-accent), var(--gold));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--black);
+      font-size: 1.1rem;
+      cursor: pointer;
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+      border: none;
+      text-decoration: none;
+      box-shadow: 0 4px 15px rgba(212,160,23,0.4);
+    }
+    #scroll-top.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    #scroll-top:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(212,160,23,0.6);
+    }
+
+    /* ─── HAMBURGER (mobile) ─── */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .dishes-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .experience-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item { border-right: none; border-bottom: 1px solid rgba(212,160,23,0.15); }
+      .hero-ctas { flex-direction: column; align-items: center; }
+    }
+
+    @media (max-width: 600px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── PANORAMIC CAROUSEL ─── */
+    #journey-carousel {
+      background: var(--black-soft);
+      padding: 6rem 0;
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid rgba(212,160,23,0.15);
+      border-bottom: 1px solid rgba(212,160,23,0.15);
+    }
+    
+    .panoramic-carousel-wrapper {
+      position: relative;
+      width: 100%;
+      margin-top: 3rem;
+    }
+    
+    .panoramic-carousel-viewport {
+      width: 100%;
+      height: 480px;
+      overflow: hidden;
+      position: relative;
+      cursor: grab;
+    }
+    
+    .panoramic-carousel-viewport:active {
+      cursor: grabbing;
+    }
+
+    .panoramic-track {
+      display: flex;
+      width: 400%;
+      height: 100%;
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.3, 1);
+      will-change: transform;
+      position: relative;
+    }
+
+    .panoramic-bg-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(circle at center, #1b0c0a 0%, #0a0705 100%);
+      transition: transform 0.8s cubic-bezier(0.25, 1, 0.3, 1);
+      will-change: transform;
+    }
+
+    .panoramic-bg-img {
+      height: 100%;
+      position: absolute;
+      top: 0;
+      object-fit: cover;
+      opacity: 0.65;
+      filter: brightness(0.4) saturate(1.2);
+      mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 15%, black 85%, transparent 100%);
+    }
+
+    .panoramic-bg-img:nth-child(1) { left: 0%; width: 32%; }
+    .panoramic-bg-img:nth-child(2) { left: 24%; width: 32%; }
+    .panoramic-bg-img:nth-child(3) { left: 48%; width: 32%; }
+    .panoramic-bg-img:nth-child(4) { left: 72%; width: 30%; }
+
+    .panoramic-slide {
+      flex: 0 0 25%;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4rem;
+      user-select: none;
+    }
+
+    .panoramic-content-card {
+      background: rgba(18, 14, 11, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(212, 160, 23, 0.15);
+      border-radius: 16px;
+      padding: 2.5rem;
+      max-width: 560px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      transform: translateY(30px);
+      opacity: 0;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s, opacity 0.8s ease 0.1s;
+    }
+    
+    .panoramic-slide.active .panoramic-content-card {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .slide-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(212, 160, 23, 0.18);
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+    }
+
+    .slide-desc {
+      font-size: 0.9rem;
+      color: var(--white-dim);
+      line-height: 1.75;
+    }
+
+    .panoramic-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      padding: 0 2rem;
+    }
+
+    .panoramic-arrow {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      background: transparent;
+      color: var(--gold);
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .panoramic-arrow:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+      box-shadow: 0 0 15px rgba(212,160,23,0.4);
+    }
+
+    .panoramic-progress-container {
+      width: 200px;
+      height: 2px;
+      background: rgba(212, 160, 23, 0.15);
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .panoramic-progress-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 25%;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: left 0.8s cubic-bezier(0.25, 1, 0.3, 1), width 0.8s cubic-bezier(0.25, 1, 0.3, 1);
+    }
+
+    @media (max-width: 900px) {
+      .panoramic-carousel-viewport {
+        height: 500px;
+      }
+      .panoramic-slide {
+        padding: 0 1.5rem;
+      }
+      .panoramic-content-card {
+        padding: 1.75rem;
+      }
+      .panoramic-bg-img {
+        opacity: 0.55;
+      }
+    }
+
+    /* ─── MENU MODAL ─── */
+    .menu-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    .menu-modal.active {
+      pointer-events: auto;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .menu-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 4, 3, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .menu-modal-container {
+      position: relative;
+      z-index: 2;
+      width: 92%;
+      max-width: 1100px;
+      max-height: 88vh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 2.5rem 3rem 3rem;
+      background: linear-gradient(165deg, rgba(18, 14, 11, 0.96), rgba(10, 7, 5, 0.99));
+      border: 1px solid rgba(212, 160, 23, 0.2);
+      border-radius: 20px;
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.7), 0 0 60px rgba(212, 160, 23, 0.08);
+      transform: scale(0.92) translateY(20px);
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 160, 23, 0.3) transparent;
+    }
+    .menu-modal-container::-webkit-scrollbar { width: 6px; }
+    .menu-modal-container::-webkit-scrollbar-track { background: transparent; }
+    .menu-modal-container::-webkit-scrollbar-thumb {
+      background: rgba(212, 160, 23, 0.3);
+      border-radius: 3px;
+    }
+    .menu-modal-container::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 160, 23, 0.5);
+    }
+    .menu-modal.active .menu-modal-container {
+      transform: scale(1) translateY(0);
+    }
+
+    .menu-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(212, 160, 23, 0.15);
+    }
+
+    .menu-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .menu-modal-close {
+      background: rgba(212, 160, 23, 0.1);
+      border: 1px solid rgba(212, 160, 23, 0.3);
+      color: var(--gold);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+      margin-left: 1.5rem;
+    }
+    .menu-modal-close:hover {
+      background: var(--gold);
+      color: var(--black);
+      border-color: var(--gold);
+      transform: rotate(90deg);
+      box-shadow: 0 0 20px rgba(212, 160, 23, 0.4);
+    }
+
+    .menu-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    /* ── Menu Item Card (with image) ── */
+    .menu-item-card {
+      background: rgba(18, 14, 11, 0.7);
+      border: 1px solid rgba(212, 160, 23, 0.08);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+    }
+    .menu-item-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(212, 160, 23, 0.04), transparent);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .menu-item-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 160, 23, 0.45);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(212, 160, 23, 0.1);
+    }
+    .menu-item-card:hover::before { opacity: 1; }
+
+    .menu-item-img {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+    }
+    .menu-item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .menu-item-card:hover .menu-item-img img {
+      transform: scale(1.08);
+    }
+    .menu-item-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 50%, rgba(10, 7, 5, 0.85));
+    }
+
+    .menu-item-info {
+      padding: 1.25rem 1.35rem 1.35rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .menu-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+    }
+
+    .menu-item-price {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--black);
+      background: linear-gradient(135deg, var(--gold-accent), var(--gold));
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-item-desc {
+      font-family: 'Raleway', sans-serif;
+      font-size: 0.82rem;
+      color: rgba(245, 237, 214, 0.55);
+      line-height: 1.6;
+    }
+
+    .menu-item-tag {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(34, 139, 34, 0.2);
+      border: 1px solid rgba(34, 139, 34, 0.5);
+      color: #4ade80;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-left: 0.35rem;
+    }
+
+    /* ── Text-only card (breads, desserts, drinks) ── */
+    .menu-item-card.text-only {
+      display: flex;
+      align-items: stretch;
+    }
+    .menu-item-card.text-only .menu-item-icon-area {
+      width: 64px;
+      min-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(212, 160, 23, 0.06);
+      border-right: 1px solid rgba(212, 160, 23, 0.1);
+      flex-shrink: 0;
+      font-size: 1.6rem;
+      color: var(--gold);
+      opacity: 0.6;
+      transition: opacity 0.3s ease;
+    }
+    .menu-item-card.text-only:hover .menu-item-icon-area {
+      opacity: 1;
+    }
+    .menu-item-card.text-only .menu-item-info {
+      flex: 1;
+      padding: 1.1rem 1.25rem;
+    }
+
+    /* ── Menu modal animations for individual cards ── */
+    .menu-item-card {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: menuCardReveal 0.5s ease forwards;
+    }
+    @keyframes menuCardReveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ── Responsive adjustments ── */
+    @media (max-width: 900px) {
+      .menu-modal-container {
+        width: 96%;
+        padding: 1.75rem 1.5rem 2rem;
+        max-height: 92vh;
+      }
+      .menu-modal-grid {
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 1.25rem;
+      }
+      .menu-modal-title {
+        font-size: 1.6rem;
+      }
+    }
+    @media (max-width: 600px) {
+      .menu-modal-container {
+        width: 100%;
+        border-radius: 16px 16px 0 0;
+        max-height: 95vh;
+        padding: 1.5rem 1.25rem 2rem;
+      }
+      .menu-modal-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-item-img {
+        height: 170px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- Three.js Particle Canvas -->
+<canvas id="spice-canvas" aria-hidden="true"></canvas>
+
+<!-- ─── NAVBAR ─── -->
+<nav id="navbar" aria-label="Main navigation">
+  <a href="#" class="nav-logo" aria-label="Desi Dharbar - Home">
+    <div class="nav-logo-icon" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Royal Dome / Archway (Mehrab Outer Outline) -->
+        <path d="M50 10 C30 18 20 38 20 60 C20 78 30 90 50 90 C70 90 80 78 80 60 C80 38 70 18 50 10 Z" stroke="#D4A017" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Inner Decorative Royal Arch (Mehrab Inner Scallops) -->
+        <path d="M50 18 C37 25 28 42 28 60 C28 72 35 82 50 82 C65 82 72 72 72 60 C72 42 63 25 50 18 Z" stroke="#C8860A" stroke-width="1.5" stroke-dasharray="2,2"/>
+        
+        <!-- Central Royal Copper Handi / Steaming Vessel -->
+        <!-- Handi Lid & Crown Finial -->
+        <path d="M46 42 L54 42 L50 36 Z" fill="#D4A017"/>
+        <path d="M40 45 C40 42 60 42 60 45 Z" fill="#C8860A" stroke="#D4A017" stroke-width="1"/>
+        <!-- Handi Wide Body -->
+        <path d="M34 50 C34 65 66 65 66 50 C66 48 34 48 34 50 Z" fill="url(#handiGoldGrad)" stroke="#D4A017" stroke-width="1.5"/>
+        <!-- Steaming Aromas (Aromatic Waves) -->
+        <path d="M45 32 C47 28 44 26 46 22" stroke="#D4A017" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M51 32 C53 28 50 26 52 22" stroke="#D4A017" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M57 33 C59 29 56 27 58 23" stroke="#D4A017" stroke-width="1" stroke-linecap="round"/>
+        
+        <!-- Cross-crossed Royal Spices (Cloves & Saffron Threads at Base) -->
+        <!-- Clove 1 Left -->
+        <path d="M38 74 L46 66 M40 76 L42 72 M44 78 L46 74" stroke="#D4A017" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="48" cy="64" r="2.5" fill="#C8860A"/>
+        <!-- Clove 2 Right -->
+        <path d="M62 74 L54 66 M60 76 L58 72 M56 78 L54 74" stroke="#D4A017" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="52" cy="64" r="2.5" fill="#C8860A"/>
+        
+        <!-- Gradients -->
+        <defs>
+          <linearGradient id="handiGoldGrad" x1="34" y1="50" x2="66" y2="60" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#C8860A"/>
+            <stop offset="50%" stop-color="#f3d371"/>
+            <stop offset="100%" stop-color="#8B1A1A"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <span class="nav-logo-text">DESI DHARBAR</span>
+  </a>
+
+  <ul class="nav-links" role="list">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#dishes">Menu</a></li>
+    <li><a href="#experience">About</a></li>
+    <li><a href="#catering">Catering</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#footer">Contact</a></li>
+  </ul>
+
+  <div class="nav-cta">
+    <a href="#reservation-strip" class="btn-gold" id="nav-order-btn">
+      Order Now ↗
+    </a>
+    <button class="hamburger" aria-label="Open menu" id="hamburger">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero" aria-label="Hero section">
+  <div class="hero-bg" aria-hidden="true">
+    <img src="hero-bg.png" alt="" loading="eager" />
+  </div>
+  <div class="hero-overlay" aria-hidden="true"></div>
+
+  <!-- Royal Crest Watermark (Darbar Mehrab & Handi) -->
+  <svg class="mandala-watermark" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <!-- Royal Mehrab Arch Outline -->
+    <path d="M100 15 C55 30 35 75 35 125 C35 160 55 185 100 185 C145 185 165 160 165 125 C165 75 145 30 100 15 Z" stroke="#D4A017" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 28 C73 40 55 78 55 125 C55 150 70 172 100 172 C130 172 145 150 145 125 C145 78 127 40 100 28 Z" stroke="#C8860A" stroke-width="0.8" stroke-dasharray="3,3"/>
+    
+    <!-- Concentric Sunburst / Spice Halo behind Handi -->
+    <circle cx="100" cy="115" r="45" stroke="#D4A017" stroke-width="0.5" stroke-dasharray="1,5"/>
+    <circle cx="100" cy="115" r="32" stroke="#C8860A" stroke-width="0.4" stroke-dasharray="1,4"/>
+    
+    <!-- Central Royal Steaming Copper Handi -->
+    <!-- Lid & Finial -->
+    <path d="M92 98 L108 98 L100 86 Z" fill="#D4A017"/>
+    <path d="M80 104 C80 98 120 98 120 104 Z" fill="#C8860A" stroke="#D4A017" stroke-width="0.8"/>
+    <!-- Body -->
+    <path d="M68 114 C68 145 132 145 132 114 C132 110 68 110 68 114 Z" fill="url(#watermarkGrad)" stroke="#D4A017" stroke-width="1.2"/>
+    <!-- Aroma steam waves rising high -->
+    <path d="M90 78 C94 70 88 66 92 58" stroke="#D4A017" stroke-width="1" stroke-linecap="round"/>
+    <path d="M100 78 C104 70 98 66 102 58" stroke="#D4A017" stroke-width="1" stroke-linecap="round"/>
+    <path d="M110 80 C114 72 108 68 112 60" stroke="#D4A017" stroke-width="0.8" stroke-linecap="round"/>
+
+    <!-- Base Spices (Cloves & Saffron Threads) -->
+    <path d="M76 160 L92 144 M80 164 L84 156 M88 168 L92 160" stroke="#D4A017" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="96" cy="140" r="4" fill="#C8860A"/>
+    <path d="M124 160 L108 144 M120 164 L116 156 M112 168 L108 160" stroke="#D4A017" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="104" cy="140" r="4" fill="#C8860A"/>
+
+    <defs>
+      <linearGradient id="watermarkGrad" x1="68" y1="114" x2="132" y2="135" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#C8860A"/>
+        <stop offset="50%" stop-color="#f3d371"/>
+        <stop offset="100%" stop-color="#8B1A1A"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="hero-badge reveal" style="opacity:0;animation:fadeInDown 1s ease 0.2s both;">
+    ☪️ Halaal Certified · Premium Indian Cuisine
+  </div>
+
+  <h1 class="hero-title">
+    Discover the Finest<br/><span class="gold-text">Indian Cuisine</span><br/>in Northampton
+  </h1>
+
+  <p class="hero-subtitle">
+    Authentic royal Indian cuisine, crafted with generations of tradition and passion
+    in the heart of Northampton.
+  </p>
+
+  <div class="hero-ctas">
+    <a href="#reservation-strip" class="btn-gold" id="hero-order-btn">
+      🍽️ Order Now
+    </a>
+    <a href="#dishes" class="btn-outline" id="hero-menu-btn">
+      Explore Menu ↓
+    </a>
+  </div>
+
+  <div class="spice-decoration" aria-hidden="true">
+    <span class="spice-item">✦</span>
+    <span class="spice-item">⟡</span>
+    <span class="spice-item">✦</span>
+  </div>
+</section>
+
+<!-- ─── SPICES MARQUEE ─── -->
+<div id="spices-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <!-- doubled for seamless loop -->
+    <span class="marquee-item"><span class="marquee-dot"></span> Halaal Certified</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Saffron</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Cardamom</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Turmeric</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Garam Masala</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Cumin</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Coriander</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Star Anise</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Fenugreek</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Clove</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Black Pepper</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Cinnamon</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Tandoori Blend</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Halaal Certified</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Saffron</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Cardamom</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Turmeric</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Garam Masala</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Cumin</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Coriander</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Star Anise</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Fenugreek</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Clove</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Black Pepper</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Cinnamon</span>
+    <span class="marquee-item"><span class="marquee-dot"></span> Tandoori Blend</span>
+  </div>
+</div>
+
+<!-- ─── STATS STRIP ─── -->
+<section id="stats" aria-label="Restaurant highlights">
+  <div class="stats-grid">
+    <div class="stat-item reveal delay-100">
+      <div class="stat-icon">☪️</div>
+      <div class="stat-value">Halaal</div>
+      <div class="stat-label">Certified Meat</div>
+    </div>
+    <div class="stat-item reveal delay-200">
+      <div class="stat-icon">⭐</div>
+      <div class="stat-value">4.8/5</div>
+      <div class="stat-label">Guest Rating</div>
+    </div>
+    <div class="stat-item reveal delay-300">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-value">Premium</div>
+      <div class="stat-label">Royal Indian Dining</div>
+    </div>
+    <div class="stat-item reveal delay-400">
+      <div class="stat-icon">🍃</div>
+      <div class="stat-value">100%</div>
+      <div class="stat-label">Fresh Ingredients</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SIGNATURE DISHES ─── -->
+<section id="dishes" aria-label="Signature dishes">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="label">Our Specialties</div>
+      <h2 class="section-title">Flavors That<br/><span class="gold-text">Tell a Story</span></h2>
+    </div>
+
+    <div class="dishes-grid scene-3d">
+      <!-- Butter Chicken -->
+      <article class="dish-card reveal delay-100" id="dish-card-1">
+        <div class="dish-img-wrap">
+          <img src="butter-chicken.png" alt="Butter Chicken — rich tomato-cream sauce" loading="lazy" />
+          <div class="dish-img-overlay"></div>
+          <div class="dish-price-badge">$18</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-tag">🍗 Chef's Signature</div>
+          <h3 class="dish-name">Butter Chicken</h3>
+          <p class="dish-desc">Tender chicken simmered in a velvety tomato-cream sauce with our house-made spice blend. A timeless Mughal classic.</p>
+        </div>
+      </article>
+
+      <!-- Lamb Biryani -->
+      <article class="dish-card reveal delay-200" id="dish-card-2">
+        <div class="dish-img-wrap">
+          <img src="food-showcase.png" alt="Lamb Biryani — aromatic saffron rice" loading="lazy" style="object-position: center top;" />
+          <div class="dish-img-overlay"></div>
+          <div class="dish-price-badge">$22</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-tag">🌾 Royal Biryani</div>
+          <h3 class="dish-name">Lamb Biryani</h3>
+          <p class="dish-desc">Slow-cooked basmati rice with saffron, caramelized onions & tender braised lamb. Served with cucumber raita.</p>
+        </div>
+      </article>
+
+      <!-- Paneer Tikka Masala -->
+      <article class="dish-card reveal delay-300" id="dish-card-3">
+        <div class="dish-img-wrap">
+          <img src="food-showcase.png" alt="Paneer Tikka Masala — cottage cheese in tomato masala" loading="lazy" style="object-position: right center;" />
+          <div class="dish-img-overlay"></div>
+          <div class="dish-price-badge">$17</div>
+        </div>
+        <div class="dish-body">
+          <div class="dish-tag">🧀 Vegetarian Star</div>
+          <h3 class="dish-name">Paneer Tikka Masala</h3>
+          <p class="dish-desc">Grilled house-made cottage cheese in a silky tomato masala with fresh herbs and cream. Pure vegetarian bliss.</p>
+        </div>
+      </article>
+    </div>
+
+    <div style="text-align:center;" class="reveal delay-400">
+      <a href="#menu" class="btn-outline" id="view-menu-btn">View Full Menu →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── THE DESI DHARBAR EXPERIENCE ─── -->
+<section id="experience" aria-label="Our story">
+  <div style="padding: 5rem 2rem; max-width: 1280px; margin: 0 auto;">
+    <div class="experience-grid">
+      <div class="experience-img reveal-left">
+        <img src="interior.png" alt="Desi Dharbar restaurant interior — warm, intimate ambiance" loading="lazy" />
+        <div class="experience-img-overlay"></div>
+      </div>
+      <div class="experience-content reveal-right">
+        <div class="label">Our Story</div>
+        <div class="gold-divider" style="margin: 1rem 0;">
+          <div class="gold-divider-line"></div>
+          <div class="gold-divider-diamond"></div>
+          <div class="gold-divider-line"></div>
+        </div>
+        <h2>Where Ancient Traditions<br/>Meet <span class="gold-text">Modern Flavors</span></h2>
+        <p>
+Desi Dharbar is Northampton's premier destination for authentic Indian cuisine. Our chefs bring generations of culinary wisdom from across India's diverse regions — from the aromatic biryanis of Hyderabad to the rich curries of Punjab and the coastal flavours of Kerala.
+        </p>
+        <p>
+          Every dish is prepared with the finest ingredients, sourced locally where possible. All our meats are fully Halaal certified, ethically sourced from trusted UK suppliers. We believe food should nourish both body and soul — a philosophy that runs through every plate at Desi Dharbar.
+        </p>
+        <ul class="experience-features">
+          <li>☪️ Fully Halaal certified meats</li>
+          <li>Farm-to-table fresh ingredients</li>
+          <li>All-day dining — lunch & dinner</li>
+          <li>Private events & catering available</li>
+          <li>Vegan & gluten-free options</li>
+        </ul>
+        <a href="#catering" class="btn-gold" id="learn-more-btn">Learn More About Us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── VISUAL SPICE JOURNEY PANORAMIC CAROUSEL ─── -->
+<section id="journey-carousel" aria-label="Visual culinary journey">
+  <div class="section-inner" style="padding-bottom: 0;">
+    <div class="section-header reveal">
+      <div class="label">Visual Odyssey</div>
+      <h2 class="section-title">The Culinary <span class="gold-text">Spice Path</span></h2>
+    </div>
+  </div>
+
+  <div class="panoramic-carousel-wrapper reveal">
+    <!-- Carousel Viewport -->
+    <div class="panoramic-carousel-viewport" id="panoramic-viewport">
+      <!-- The continuous scrolling track -->
+      <div class="panoramic-track" id="panoramic-track">
+        
+        <!-- Continuous background canvas -->
+        <div class="panoramic-bg-canvas" id="panoramic-canvas">
+          <img src="spices.png" alt="Indian Spices background" class="panoramic-bg-img" />
+          <img src="butter-chicken.png" alt="Velvety Butter Chicken cooking" class="panoramic-bg-img" />
+          <img src="food-showcase.png" alt="Indian Feast dishes flat lay" class="panoramic-bg-img" />
+          <img src="catering.png" alt="Wedding celebration banquet" class="panoramic-bg-img" />
+        </div>
+        
+        <!-- Slide 1: Spices -->
+        <div class="panoramic-slide active" data-index="0">
+          <div class="panoramic-content-card">
+            <span class="slide-number">01</span>
+            <div class="slide-tag">The Beginning</div>
+            <h3 class="slide-title">Artisanal Organic Spices</h3>
+            <p class="slide-desc">Our journey begins with hand-selected, sun-dried organic spices. Cardamom, saffron, and turmeric form the vibrant soul of every recipe, blending flavor with wellness.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2: Slow Cooking -->
+        <div class="panoramic-slide" data-index="1">
+          <div class="panoramic-content-card">
+            <span class="slide-number">02</span>
+            <div class="slide-tag">The Craft</div>
+            <h3 class="slide-title">Velvety Butter Chicken</h3>
+            <p class="slide-desc">Tender chicken tandoor-grilled and simmered in cream and spiced tomato gravy. Slow-cooked to capture rich, complex layers of flavor and aroma.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3: The Feast -->
+        <div class="panoramic-slide" data-index="2">
+          <div class="panoramic-content-card">
+            <span class="slide-number">03</span>
+            <div class="slide-tag">The Gathering</div>
+            <h3 class="slide-title">A Feast for the Senses</h3>
+            <p class="slide-desc">From slow-cooked lamb biryani to golden garlic naan, our tables are set for sharing the timeless warmth of authentic Indian hospitality.</p>
+          </div>
+        </div>
+
+        <!-- Slide 4: Celebration -->
+        <div class="panoramic-slide" data-index="3">
+          <div class="panoramic-content-card">
+            <span class="slide-number">04</span>
+            <div class="slide-tag">The Celebration</div>
+            <h3 class="slide-title">Unforgettable Moments</h3>
+            <p class="slide-desc">Bringing authentic Indian feasts to your grand events, private celebrations, and weddings, served with luxury, care, and flawless styling.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="panoramic-controls">
+      <button class="panoramic-arrow prev" id="panoramic-prev" aria-label="Previous Slide">
+        <span>←</span>
+      </button>
+      
+      <!-- Progress Bar Indicator -->
+      <div class="panoramic-progress-container">
+        <div class="panoramic-progress-line" id="panoramic-progress-line"></div>
+      </div>
+
+      <button class="panoramic-arrow next" id="panoramic-next" aria-label="Next Slide">
+        <span>→</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ─── MENU CATEGORIES — image-first 3D cards ─── -->
+<section id="menu" aria-label="Menu categories">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="label">Explore Our Menu</div>
+      <h2 class="section-title">A Journey Through <span class="gold-text">India</span></h2>
+    </div>
+
+    <div class="menu-grid">
+      <!-- Appetizers -->
+      <div class="mcat-wrap reveal delay-100">
+        <div class="mcat-card">
+          <img src="https://lh3.googleusercontent.com/aida/ADBb0uhcz3GTNDdia_ov00rAoY235E40tHDj0QrCZ22DURfiOQq2Y_nbxkGes12eY5VhDwTIgEqXl65wgBnwwnIzEvzSNI-8pfhAOKBejnZBxBtRh-ewh2M1tnoLURuLQ0C0VZONvHk4BHUyGkYGHW-cFNWWKOhJY6SZ6gBSTMPizyjdtAkmF0h5L4BlXTWXuaE04K62gNpqjpENp9RemGQflauCqW8vufMIiv7Ogc-16beMtAXkE8BihMedKdA" alt="Appetizers" class="mcat-img" style="object-position: center; transform: scale(1.05);" />
+          <div class="mcat-overlay"></div>
+          <div class="mcat-badge">Starters</div>
+          <div class="mcat-count">08</div>
+          <div class="mcat-body">
+            <div class="mcat-line"></div>
+            <h3 class="mcat-name">Appetizers</h3>
+            <p class="mcat-desc">Crispy samosas, fresh pakoras, and colorful street-food style chaat.</p>
+            <span class="mcat-cta">View Appetizers <span class="mcat-cta-line"></span></span>
+          </div>
+          <div class="mcat-sheen"></div>
+        </div>
+      </div>
+      
+      <!-- Curries -->
+      <div class="mcat-wrap reveal delay-200">
+        <div class="mcat-card">
+          <img src="butter-chicken.png" alt="Signature Curries" class="mcat-img" style="object-position: center;" />
+          <div class="mcat-overlay"></div>
+          <div class="mcat-badge">Entrees</div>
+          <div class="mcat-count">10</div>
+          <div class="mcat-body">
+            <div class="mcat-line"></div>
+            <h3 class="mcat-name">Signature Curries</h3>
+            <p class="mcat-desc">Traditional masala, korma, and vindaloo crafted with organic spices.</p>
+            <span class="mcat-cta">View Curries <span class="mcat-cta-line"></span></span>
+          </div>
+          <div class="mcat-sheen"></div>
+        </div>
+      </div>
+      
+      <!-- Tandoori -->
+      <div class="mcat-wrap reveal delay-300">
+        <div class="mcat-card">
+          <img src="https://lh3.googleusercontent.com/aida/ADBb0ug1fp5Aso5vuXBwXNOHWUgM-UKOE0uImQfWdEFRDsc95b1cm-irRbP2KIja_WCLhsoG4s7fKFqtWeRbaQ-5sjLkc50BjRm4Q6lPt0LPLpFs5_taJ1C65a2OdWrdcYE7X2btu3VgF8Z2h5fSc7c9fNjy-E_eQh4dv90FT_8KWJGz0stRGRN7EeOlAiR3m8djTRXtuwevytXsMJJlu_VSKtcqvbJX02s4xPKCJpMf1j3VY6TlSnOBzveAVj0" alt="Tandoori Grill" class="mcat-img" style="object-position: center;" />
+          <div class="mcat-overlay"></div>
+          <div class="mcat-badge">Clay Oven</div>
+          <div class="mcat-count">08</div>
+          <div class="mcat-body">
+            <div class="mcat-line"></div>
+            <h3 class="mcat-name">Tandoori Grill</h3>
+            <p class="mcat-desc">Succulent skewered meats flame-cooked inside our blazing hot clay tandoor oven.</p>
+            <span class="mcat-cta">View Tandoori <span class="mcat-cta-line"></span></span>
+          </div>
+          <div class="mcat-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Breads -->
+      <div class="mcat-wrap reveal delay-100">
+        <div class="mcat-card">
+          <img src="https://lh3.googleusercontent.com/aida/ADBb0ujwvNu02sNJPrrb2ZyIHg0dUaFbQz_7CiyqK-CUGjsCBRgK8fVdaG9oT12KrVMluiCPhpZomkzLcyfj7XlAQ--0RhXb2-ZX7AIpI4AfyvN2OO72JEhWOVwSQ6xVSowxXasJDH8PooIsZds_LRa3cMiA8P6V5nQDCv_WldZLkEX2oO9mNcx-O7_CcmpJVLYc_tnYtc6JuL1bGNRgB0sn0KZY9ObIoqRg4e1-eXUIfrsx43FSnQ2kxMCGwsY" alt="Naans & Breads" class="mcat-img" style="object-position: center;" />
+          <div class="mcat-overlay"></div>
+          <div class="mcat-badge">Breads</div>
+          <div class="mcat-count">08</div>
+          <div class="mcat-body">
+            <div class="mcat-line"></div>
+            <h3 class="mcat-name">Naans & Breads</h3>
+            <p class="mcat-desc">Puffy butter naan, garlic naan, paper-thin rumali roti, and parathas baked fresh next to rich curries.</p>
+            <span class="mcat-cta">View Breads <span class="mcat-cta-line"></span></span>
+          </div>
+          <div class="mcat-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Desserts -->
+      <div class="mcat-wrap reveal delay-200">
+        <div class="mcat-card">
+          <img src="https://lh3.googleusercontent.com/aida/ADBb0uhQBCCJA5td0SguRsk6CVIRgsEMiJ8a8Nt1wdH_sIvDe9iVWz1iHC7J6d7kWMwZnmvHQYjkSi6idNUk_cecL8MpzkUC5BTwzAgikcFbj9FviALjNdQMVyDCIaXoqAOQQDPBrwJ7527reAOPTUiWaFF1OtiydkcSvywka_6aRcBdg9Bv9SBQdrxP0FeZ7uOyD8MUFdv5f_fLpPLbiT3H1AzV-odulXPsaEX_8M4I_JvddFMtde_0T_SWbTM" alt="Desserts" class="mcat-img" style="object-position: center;" />
+          <div class="mcat-overlay"></div>
+          <div class="mcat-badge">Sweets</div>
+          <div class="mcat-count">06</div>
+          <div class="mcat-body">
+            <div class="mcat-line"></div>
+            <h3 class="mcat-name">Desserts</h3>
+            <p class="mcat-desc">Gulab jamun, pistachio kulfi, saffron kheer, and traditional sweets.</p>
+            <span class="mcat-cta">View Desserts <span class="mcat-cta-line"></span></span>
+          </div>
+          <div class="mcat-sheen"></div>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div class="mcat-wrap reveal delay-300">
+        <div class="mcat-card">
+          <img src="https://lh3.googleusercontent.com/aida/ADBb0uguGn1cMdtH7m1eYDZh_tW_r9Ln3TRd-BDGC-sF1VxVJPM-v1GT8S9pA82sFYNnzbEZ1e_Yz0rp_VEV4PIqsQyKM87FSostVoc7G5RtiSxzz9qB3amRBVYFsfO_RQOt_BZXyWltHp9QIq1kwjwnPXuPA2Ab1DR-Ay5WK8bppbqK9zuQ3hzI3iBRowvRRRXpRXXMNVomwStRIhuOZdQNMY-mjOEMkghfz2wlWqRC70WjddPYrzgMvH5ChFU" alt="Drinks" class="mcat-img" style="object-position: center;" />
+          <div class="mcat-overlay"></div>
+          <div class="mcat-badge">Beverages</div>
+          <div class="mcat-count">06</div>
+          <div class="mcat-body">
+            <div class="mcat-line"></div>
+            <h3 class="mcat-name">Drinks & Lassi</h3>
+            <p class="mcat-desc">Mango lassi, spiced chai, traditional teas, and refreshing drinks.</p>
+            <span class="mcat-cta">View Drinks <span class="mcat-cta-line"></span></span>
+          </div>
+          <div class="mcat-sheen"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CATERING & EVENTS ─── -->
+<section id="catering" aria-label="Catering and private events">
+  <div class="catering-bg" aria-hidden="true">
+    <img src="catering.png" alt="" loading="lazy" />
+    <div class="catering-bg-overlay"></div>
+  </div>
+  <div class="gold-frame" aria-hidden="true"></div>
+
+  <div class="catering-inner">
+    <div class="label reveal">Beyond The Restaurant</div>
+    <h2 class="reveal delay-100">Make Your Event <span class="gold-text">Unforgettable</span></h2>
+    <p class="reveal delay-200">
+      From intimate dinner parties to grand wedding celebrations, Desi Dharbar brings the authentic warmth and flavors of India to your most special moments. Our dedicated catering team handles everything — from menu planning to setup.
+    </p>
+    <div class="catering-ctas reveal delay-300">
+      <a href="mailto:info@desidharbar.co.uk" class="btn-gold" id="catering-btn">🍽 Catering Services</a>
+      <a href="mailto:info@desidharbar.co.uk" class="btn-outline" id="events-btn">✨ Private Events</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── RESERVATION STRIP ─── -->
+<section id="reservation-strip" aria-label="Make a reservation">
+  <div class="res-inner">
+    <div class="res-text reveal-left">
+      <h3>Ready to Dine With Us?</h3>
+      <p>Walk-ins welcome · Reservations recommended for weekends</p>
+    </div>
+    <div class="reveal-right">
+      <a href="tel:+14154565808" class="btn-gold" id="reserve-btn">📞 Call (415) 456-5808</a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonials" aria-label="Customer testimonials">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="label">What Guests Say</div>
+      <h2 class="section-title">A Taste of <span class="gold-text">Pure Joy</span></h2>
+    </div>
+
+    <div class="testimonials-grid">
+      <article class="testimonial-card reveal delay-100">
+        <div class="testimonial-stars" aria-label="5 stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">
+          "The butter chicken is absolutely divine — the richest, most complex sauce I've ever tasted. Best Indian food I've had in my entire life, and I've traveled across India!"
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">S</div>
+          <div>
+            <div class="testimonial-name">Sarah Mitchell</div>
+            <div class="testimonial-location">Northampton, UK</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal delay-200">
+        <div class="testimonial-stars" aria-label="5 stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">
+          "Desi Dharbar never disappoints. The lamb biryani is phenomenal — perfectly spiced, incredibly fragrant. The service is impeccable, and the ambiance is stunning. Our family's weekly tradition."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">J</div>
+          <div>
+            <div class="testimonial-name">James Kowalski</div>
+            <div class="testimonial-location">Kettering, UK</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card reveal delay-300">
+        <div class="testimonial-stars" aria-label="5 stars">
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <p class="testimonial-text">
+          "Incredible authentic flavours — it genuinely reminds me of my grandmother's cooking in Mumbai. The paneer tikka masala is perfection. Desi Dharbar is a true gem of Northampton."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">P</div>
+          <div>
+            <div class="testimonial-name">Priya Ramaswamy</div>
+            <div class="testimonial-location">Milton Keynes, UK</div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer id="footer" aria-label="Site footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <div class="nav-logo-icon" style="width:48px;height:48px;margin-bottom: 0.5rem;" aria-hidden="true">
+          <svg width="48" height="48" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 10 C30 18 20 38 20 60 C20 78 30 90 50 90 C70 90 80 78 80 60 C80 38 70 18 50 10 Z" stroke="#D4A017" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 18 C37 25 28 42 28 60 C28 72 35 82 50 82 C65 82 72 72 72 60 C72 42 63 25 50 18 Z" stroke="#C8860A" stroke-width="1.5" stroke-dasharray="2,2"/>
+            <path d="M46 42 L54 42 L50 36 Z" fill="#D4A017"/>
+            <path d="M40 45 C40 42 60 42 60 45 Z" fill="#C8860A" stroke="#D4A017" stroke-width="1"/>
+            <path d="M34 50 C34 65 66 65 66 50 C66 48 34 48 34 50 Z" fill="url(#handiGoldGradFooter)" stroke="#D4A017" stroke-width="1.5"/>
+            <path d="M45 32 C47 28 44 26 46 22" stroke="#D4A017" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M51 32 C53 28 50 26 52 22" stroke="#D4A017" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M57 33 C59 29 56 27 58 23" stroke="#D4A017" stroke-width="1" stroke-linecap="round"/>
+            <path d="M38 74 L46 66 M40 76 L42 72 M44 78 L46 74" stroke="#D4A017" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="48" cy="64" r="2.5" fill="#C8860A"/>
+            <path d="M62 74 L54 66 M60 76 L58 72 M56 78 L54 74" stroke="#D4A017" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="52" cy="64" r="2.5" fill="#C8860A"/>
+            <defs>
+              <linearGradient id="handiGoldGradFooter" x1="34" y1="50" x2="66" y2="60" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#C8860A"/>
+                <stop offset="50%" stop-color="#f3d371"/>
+                <stop offset="100%" stop-color="#8B1A1A"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="footer-brand-name">Desi Dharbar</div>
+        <p class="footer-tagline">
+          Premium Halaal-certified Indian restaurant serving the finest royal cuisine in the heart of Northampton, UK.
+        </p>
+        <div class="footer-social" aria-label="Social media links">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener" class="social-link" aria-label="Instagram">📷</a>
+          <a href="https://www.facebook.com" target="_blank" rel="noopener" class="social-link" aria-label="Facebook">📘</a>
+          <a href="https://www.tripadvisor.co.uk" target="_blank" rel="noopener" class="social-link" aria-label="TripAdvisor">⭐</a>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div>
+        <div class="footer-col-title">Navigate</div>
+        <ul class="footer-links" role="list">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#dishes">Signature Dishes</a></li>
+          <li><a href="#experience">About Us</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#catering">Catering</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <div class="footer-info-item">
+          <span class="footer-info-icon">📍</span>
+          <span>Wellingborough Road, Northampton, NN1 4EY</span>
+        </div>
+        <div class="footer-info-item">
+          <span class="footer-info-icon">📞</span>
+          <a href="tel:+441604000000" style="color:inherit;text-decoration:none;">01604 000 000</a>
+        </div>
+        <div class="footer-info-item">
+          <span class="footer-info-icon">✉️</span>
+          <a href="mailto:info@desidharbar.co.uk" style="color:inherit;text-decoration:none;">info@desidharbar.co.uk</a>
+        </div>
+        <div class="footer-info-item" style="margin-top:0.5rem;">
+          <a href="#reservation-strip" class="btn-gold" style="font-size:0.7rem;padding:0.5rem 1rem;" id="footer-order-btn">Order Online ↗</a>
+        </div>
+      </div>
+
+      <!-- Hours -->
+      <div>
+        <div class="footer-col-title">Hours</div>
+        <div class="footer-info-item">
+          <span class="footer-info-icon">🕐</span>
+          <div>
+            <div style="margin-bottom:0.4rem;"><strong style="color:#fff;">Mon – Thu</strong><br/>11:30 AM – 9:30 PM</div>
+            <div><strong style="color:#fff;">Fri – Sun</strong><br/>11:30 AM – 10:00 PM</div>
+          </div>
+        </div>
+        <div style="margin-top:1rem;">
+          <div class="footer-info-item">
+            <span class="footer-info-icon">🥡</span>
+            <span>Deliveroo · Just Eat · Dine In</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copyright">© 2025 Desi Dharbar. All rights reserved.</div>
+      <div class="footer-crafted">Crafted with ❤️ and Saffron · Northampton, UK</div>
+    </div>
+  </div>
+</footer>
+
+<!-- MENU MODAL -->
+<div class="menu-modal" id="menu-modal">
+  <div class="menu-modal-backdrop" id="menu-modal-backdrop"></div>
+  <div class="menu-modal-container">
+    <div class="menu-modal-header">
+      <div>
+        <div class="label" style="margin-bottom:0.5rem" id="menu-modal-badge"></div>
+        <h2 class="menu-modal-title" id="menu-modal-title"></h2>
+      </div>
+      <button class="menu-modal-close" id="menu-modal-close" aria-label="Close menu">✕</button>
+    </div>
+    <div class="menu-modal-grid" id="menu-modal-grid"></div>
+  </div>
+</div>
+
+<!-- Scroll to top -->
+<a href="#hero" id="scroll-top" aria-label="Scroll to top">↑</a>
+
+<!-- ─── SCRIPTS ─── -->
+<script>
+// ── Three.js Particle System (Floating Spice Particles) ──
+(function() {
+  try {
+    const canvas = document.getElementById('spice-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.z = 5;
+
+    const colors = [0xD4A017, 0xC8860A, 0xf3d371, 0x8B1A1A, 0xFFFFFF];
+    const particles = [];
+    const N = 120;
+
+    for (let i = 0; i < N; i++) {
+      const size = 0.02 + Math.random() * 0.06;
+      const geo = Math.random() > 0.5
+        ? new THREE.SphereGeometry(size, 5, 5)
+        : new THREE.TetrahedronGeometry(size);
+      const mat = new THREE.MeshBasicMaterial({
+        color: colors[Math.floor(Math.random() * colors.length)],
+        transparent: true,
+        opacity: 0.4 + Math.random() * 0.5
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(
+        (Math.random() - 0.5) * 12,
+        (Math.random() - 0.5) * 8,
+        (Math.random() - 0.5) * 4
+      );
+      mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, 0);
+      mesh.userData = {
+        vy: 0.002 + Math.random() * 0.008,
+        vx: (Math.random() - 0.5) * 0.002,
+        vr: (Math.random() - 0.5) * 0.015,
+        startY: mesh.position.y
+      };
+      scene.add(mesh);
+      particles.push(mesh);
+    }
+
+    let animId;
+    function animate() {
+      animId = requestAnimationFrame(animate);
+      particles.forEach(p => {
+        p.position.y += p.userData.vy;
+        p.position.x += p.userData.vx;
+        p.rotation.z += p.userData.vr;
+        if (p.position.y > 5) {
+          p.position.y = -5;
+          p.position.x = (Math.random() - 0.5) * 12;
+        }
+      });
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+    });
+  } catch(e) {
+    console.warn('Three.js particle system unavailable:', e);
+  }
+})();
+
+// ── Navbar scroll behavior ──
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) navbar.classList.add('scrolled');
+  else navbar.classList.remove('scrolled');
+});
+
+// ── Scroll reveal (IntersectionObserver) ──
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+revealEls.forEach(el => observer.observe(el));
+
+// ── 3D card tilt on mouse move (Dishes & Categories) ──
+document.querySelectorAll('.dish-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const rotX = ((y - cy) / cy) * -8;
+    const rotY = ((x - cx) / cx) * 8;
+    card.style.transform = `translateY(-12px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+document.querySelectorAll('.mcat-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const rotX = ((y - cy) / cy) * -10;
+    const rotY = ((x - cx) / cx) * 10;
+    card.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transform = '';
+  });
+});
+
+// ── Panoramic Connected Carousel Logic ──
+(function() {
+  const track = document.getElementById('panoramic-track');
+  const canvas = document.getElementById('panoramic-canvas');
+  const slides = document.querySelectorAll('.panoramic-slide');
+  const prevBtn = document.getElementById('panoramic-prev');
+  const nextBtn = document.getElementById('panoramic-next');
+  const progressLine = document.getElementById('panoramic-progress-line');
+  
+  let currentIndex = 0;
+  const totalSlides = slides.length;
+  let isTransitioning = false;
+  
+  function updateCarousel() {
+    isTransitioning = true;
+    
+    // Translate the track: each slide is 25% of the track's 400% width
+    track.style.transform = `translate3d(-${currentIndex * 25}%, 0, 0)`;
+    
+    // Parallax background offset (slides right slightly as track slides left)
+    // 6% offset per index creates a gorgeous smooth multi-layered visual depth
+    canvas.style.transform = `translate3d(${currentIndex * 6}%, 0, 0)`;
+    
+    // Update active slide class to trigger CSS fade-in overlays
+    slides.forEach((slide, index) => {
+      if (index === currentIndex) {
+        slide.classList.add('active');
+      } else {
+        slide.classList.remove('active');
+      }
+    });
+    
+    // Update dynamic progress bar
+    const progressWidth = 100 / totalSlides;
+    progressLine.style.width = `${progressWidth}%`;
+    progressLine.style.left = `${currentIndex * progressWidth}%`;
+    
+    setTimeout(() => {
+      isTransitioning = false;
+    }, 800); // match transition duration
+  }
+  
+  prevBtn.addEventListener('click', () => {
+    if (isTransitioning) return;
+    currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+    updateCarousel();
+  });
+  
+  nextBtn.addEventListener('click', () => {
+    if (isTransitioning) return;
+    currentIndex = (currentIndex + 1) % totalSlides;
+    updateCarousel();
+  });
+  
+  // Touch / Swipe Navigation Support
+  let startX = 0;
+  let isDragging = false;
+  const viewport = document.getElementById('panoramic-viewport');
+  
+  viewport.addEventListener('touchstart', (e) => {
+    startX = e.touches[0].clientX;
+    isDragging = true;
+  }, { passive: true });
+  
+  viewport.addEventListener('touchmove', (e) => {
+    if (!isDragging || isTransitioning) return;
+    const currentX = e.touches[0].clientX;
+    const diff = startX - currentX;
+    
+    if (Math.abs(diff) > 60) {
+      if (diff > 0) {
+        currentIndex = (currentIndex + 1) % totalSlides;
+      } else {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      }
+      updateCarousel();
+      isDragging = false;
+    }
+  }, { passive: true });
+  
+  viewport.addEventListener('touchend', () => {
+    isDragging = false;
+  });
+  
+  // Mouse Drag Navigation Support
+  let mouseStartX = 0;
+  viewport.addEventListener('mousedown', (e) => {
+    mouseStartX = e.clientX;
+    isDragging = true;
+    e.preventDefault();
+  });
+  
+  viewport.addEventListener('mousemove', (e) => {
+    if (!isDragging || isTransitioning) return;
+    const currentX = e.clientX;
+    const diff = mouseStartX - currentX;
+    if (Math.abs(diff) > 80) {
+      if (diff > 0) {
+        currentIndex = (currentIndex + 1) % totalSlides;
+      } else {
+        currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+      }
+      updateCarousel();
+      isDragging = false;
+    }
+  });
+  
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+  
+  // Auto-scroll loop every 8 seconds
+  let autoPlayTimer = setInterval(() => {
+    if (!isDragging) {
+      currentIndex = (currentIndex + 1) % totalSlides;
+      updateCarousel();
+    }
+  }, 8000);
+  
+  // Reset auto-play timer on user interaction
+  const resetTimer = () => {
+    clearInterval(autoPlayTimer);
+    autoPlayTimer = setInterval(() => {
+      if (!isDragging) {
+        currentIndex = (currentIndex + 1) % totalSlides;
+        updateCarousel();
+      }
+    }, 8000);
+  };
+  
+  prevBtn.addEventListener('click', resetTimer);
+  nextBtn.addEventListener('click', resetTimer);
+  viewport.addEventListener('touchstart', resetTimer, { passive: true });
+  viewport.addEventListener('mousedown', resetTimer);
+  
+  // Initialize on load
+  updateCarousel();
+})();
+
+// ── Scroll to top button ──
+const scrollTopBtn = document.getElementById('scroll-top');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 400) scrollTopBtn.classList.add('show');
+  else scrollTopBtn.classList.remove('show');
+});
+
+// ── Hamburger (mobile) ──
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.querySelector('.nav-links');
+hamburger.addEventListener('click', () => {
+  navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+  navLinks.style.flexDirection = 'column';
+  navLinks.style.position = 'absolute';
+  navLinks.style.top = '100%';
+  navLinks.style.left = '0';
+  navLinks.style.right = '0';
+  navLinks.style.background = 'rgba(10,7,5,0.97)';
+  navLinks.style.padding = '1.5rem';
+  navLinks.style.gap = '1.5rem';
+  navLinks.style.borderBottom = '1px solid rgba(212,160,23,0.2)';
+});
+
+// ── Smooth hero scroll ──
+document.querySelector('a[href="#dishes"]')?.addEventListener('click', e => {
+  e.preventDefault();
+  document.getElementById('dishes').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ── Menu Modal System ──
+(function() {
+  const menuData = {
+    appetizers: {
+      badge: 'Starters',
+      title: 'Appetizers',
+      items: [
+        { name: 'Onion Bhaji', desc: 'Crispy spiced onion fritters served with mint chutney', price: '5.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0ugqjTuV05FwtQqt8GWi4FOpM5F_yefJnRCFLqr5jbqwh1gWVxr36DI9kF8tE4JW4z3fXFl15L-alJn2BznJwTxp_Q4siC9oqi_eArb3QCO93fqu6qkCu89h3P_7J36QzENWmcN5Sx2LWT1bGGOT1Wh09S2fzFUZE2HBaQNwvtexrhMHbTaz6ecPyoUury818_-afMNvXdt_Grj6C-MjZosDOaWYAmknD78bnJZpK0IwPrL1ffafoXfukg', tag: 'V' },
+        { name: 'Vegetable Samosa', desc: 'Flaky pastry filled with spiced potatoes and garden peas', price: '5.25', img: 'https://lh3.googleusercontent.com/aida/AP1WRLuSgOnlGzOuJL-UxJRSGWa3utrs-dkqyFlvWgIF2JmNKT-u8xe63yGP7pQrE7klFBaA0UDwNh0DpgODuTzasXGfyolmAcX5wn23Gg2oboCqVvB7GxmN3dw0BUpC4Zj6lXokdOrRbfGpbUNxathQX5bzoK4lWsZ2RrQQQteu_baO_0OBWSMokW6qronc64vDfcIGVL4cdl_Nk4PHF_3kdlwY2pdPqvwAvcTcl37NBLz9MV8S6MR3UQHylA', tag: 'V' },
+        { name: 'Chicken Tikka Starter', desc: 'Tender marinated chicken pieces grilled in the tandoor', price: '6.95', img: 'https://lh3.googleusercontent.com/aida/AP1WRLu0W06DS1FJAmwnzF7p2hrejuFGvRPcQ97xWRpoQ8cyXa2xUsJ3EK0vYhg2jEusRh0Kl-CcjBkMHZeq4MLlSZCW-xZmrflilZB1iEOHyu2kLCKIxyzNcAyw9vEGKpA9DB00-KEbLPnyKG7_Ibq3-P2IxGzwzZgaa6tipF1rKEXFygF4O6oJ2LsudjkFKU4QMLjU9IWbf-DeN7A1WpnYJNXbe0EPXuHwLi66BLoX8ARfHekGtDtwlH2vsOI' },
+        { name: 'Lamb Sheek Kebab', desc: 'Minced lamb skewers seasoned with herbs and chargrilled', price: '7.25', img: 'https://lh3.googleusercontent.com/aida/ADBb0uhOhlhIfd-Hv1mDXyRCCd4vgWq3G_Qz_JWzB8GvxEl5avw07c9gmMjMc-Enm0HKIzDcVx5Wcj5UptoUUUbauyziLGejsH5asrlHddSA0CNfq_dd4DE7BEbcCHi-99XdQeYClnlugJYumrhJIUIANdUQ7hJqoD1NOeDxVjJSuLFuyH1dwbUkr41kXL1PL77RwmJ1gp7BKDq9IHA__XZQlMlBfLwjRFdjZkNOwC0f5NUrZRsUDR3c5t--PLE' },
+        { name: 'King Prawn Butterfly', desc: 'Crispy battered king prawns with a tangy tamarind dip', price: '8.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0ujAdcuIxnoIMoAUweU325GgLcgmIRYpYe8zTfphw36JLu9C6Zur_6lx7BWstoWqntTmmpX77deNWM_7JXDIMShVSRErP6aJLG2HDl44WZGC-5liLc8VzcS2tfvPoWI0mXosQMygUV0rGOS3Cp5MLiZW8Wj-3mZvSJIpvduACqQutGa9X3wZymOwUaMmHC1fLvzrL4qOmJ97a3e78od6dM-saN8yge_WoaSBEdM8wlKkS9UJyUp-q0LcnBQ' },
+        { name: 'Aloo Tikki Chaat', desc: 'Spiced potato patties topped with yoghurt, chutneys and sev', price: '5.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uiRtVn3FJds44tSSVhsEGPIbodiwJpQaaeZVsgfOBxmXO7hg_Uovn9WN-RXY9v7uw5fiqQGDFKldKibY0Oct6Y-e_1LaZn6eZgURzOGnzQ6pbza5Qh0W4i--NpVDvmwJ1Oj8xv5eKoILn21jtTqtYFunbDPpJB2Hx5VamghGvkjBvfeT2xR3_aphivAQrx3gmjPyKuCU1d6u5xWKW-YEPrZSvE48iDqmHwlJZojIVmsa8Mly66TZF6UQpM', tag: 'V' },
+        { name: 'Fish Pakora', desc: 'Delicate white fish coated in spiced gram flour batter', price: '6.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0ujL4NQctlTginsclLoMfpEuit22KWX9_5S341p6skzadMAJKpAxsjEqnbPsNQvJwjC3bGOxW2runefFED3s35LrdSQGQN1ztzIo8fwEAXsLFOv1TlMZ1HJfa-KOIknMWAGet1gJJ42Zy_Rg7RF_jDAwwdxxEt8Eb890VxkUXME43nEC6RMBce72PClPb88jatEm6MacpS1KGrL7J-jjQ8eBKIJu2oovWeYBkwRNxfaCVtfuIcokaBkbtxs' },
+        { name: 'Saffron Mix Platter', desc: 'Combination of chicken tikka, lamb tikka and sheek kebab', price: '8.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uhRnbFQhPIOB8jqeC7roBnaPJhoeTet4-uA5yMUgZGFzunAZvP2kk-XpzeFfdgSw4j5_9XMr4lnuyTgz_zuy5xzgl69_dxoMIH4vZkzhOvNK3J_0nRDHqwiYlb-yeLG-naIGWEmHYOua_dVOGcc3ILqb8hymeeRbFj1GTvpjdsQmqWMpbqhFk7P-G2lHNwo6-7uHOAzA2zwimXH9CYxKS8wOuvrVhUAc-dMezG7f_WpZ4sFKkwoaOhhQY8' }
+      ]
+    },
+    curries: {
+      badge: 'Entrees',
+      title: 'Signature Curries',
+      items: [
+        { name: 'Butter Chicken', desc: 'Tender chicken in a rich, creamy tomato and cashew sauce', price: '12.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uilxk_oVmqA1ZPCnzYDJu2gW1KDpP6hW4Uvrtj1mSRK7XjLspbjrm0MPtuuVbhbrm1Ikz5EsSITXN5l7QhhK42ZcE9oxc23kpMjIA-3EcgKPoo0m9Ea1ltgfmCrtJVwA1t4XKIXUAcdWdbI4LvdA4pv_mTDP4T0K3e9xVZpAQK3ZxokZ2Vj1aGuiYNn0ZkFMkcHIbt9Kdu-kxTuikSJwTmb_jrejwcmGQ4n10AOjsukVcW0ScA5D-gsZDM' },
+        { name: 'Chicken Tikka Masala', desc: 'Grilled chicken tikka in a mild, creamy spiced sauce', price: '12.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uic_uAOTt2d2ufoAVk3QhgI5iSwAqRrYPCtg6VUHNwDhutHkKboqmX3PoTy6WvmZxE2x6zo2QMTUiWPQnYehENSh7bLAyUUwqicqtRvHqWNsYO-a5GJIIP64zZL8xfm_KZLNMULQ9wT-sel7KD-3-70wGGfKUwbrYoWlaMfs0iLCba5I52Mz-h_knn0Bfo2qFs8-qsRYT_RdTMQgSN4NDfCQn9_LflSkPlvKCwaePaeSUh_rBXXOaToLhg' },
+        { name: 'Lamb Rogan Josh', desc: 'Slow-cooked lamb in a Kashmiri-style tomato and onion gravy', price: '13.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0ugzd0FT881mOM3JFdiMgukCLgPA_38TTJPSo5QtrpoMeIlJhdpiGeYOnO-l8gKt8PGjMK2qIf_lTffNmu-wyrl8bOnzZzC5xWekb66AZjAqgoZwN67EGh3pGq07XufCcvZo1GFrHiqE5EEm94Qvd4DFVHuAqsCl0UjWSfLWdpOdw7WdktLEnasc8hao6-Q8m8wuzCKIAlef73kMxrgb6JZ2ye04JJuZHPGT45vvKlH2sdmsrFlh5bWuJ2k' },
+        { name: 'Saag Paneer', desc: 'Indian cottage cheese simmered with spinach and spices', price: '10.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uimEVOueINKcQyxAfvH_75PobtRKdXyr93Bb1pSsNV_XpItETClYzsqU7HOxoPxuRkP6LA_V_3hhzv72CfPbFKJb_o7iH1YeYIw4fL4Q8HyFAVFWVL82mb_vlH1sHrjpZeFtQiF3ivDQz2SZU_SV2_BxE75NuStIqBPfNLg6OCXJgpCxOB3lR1TN3YQDRsnaa2ULWBsKacP_8QKroXyVGHwiKMh-DypGv2D1-3VeKEWi5H9I20ojFjFIw', tag: 'V' },
+        { name: 'Dal Makhani', desc: 'Creamy black lentils slow-cooked with butter and cream', price: '9.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uhTxne5hkTN7u5sZg5NOD08zRctsEKbhu46k1FEubhMp6pCn8D7o3dEdG31Z8eIyWSXcnyXqF4FmCXTQv6BM_9ovfXM8Q2YkbKfzwJQ41SjvSLVyHEq6hJWuSH7nScxXbQVU4jK08MmUeYLrtJp6Walbg-FSEitphgjJ_N35idB7lGRoUe57mATzM85d2CevMHk2AzX1fXp3tbNYTYmG_uSYPoql2hYylDghlI-4UMk0lLnJWSy4nIuudU', tag: 'V' },
+        { name: 'Chicken Jalfrezi', desc: 'Chicken stir-fried with peppers, onions and green chillies', price: '12.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0ugTW8Jafw17xVr9EpNfqRl541RHhzEhXK7-RtzO43ffz0Cm6wlsrPymkk1Qcfq7IE70HLXI3J5-PjE9oYofl6CGnpFfnmf6-q-RqJL4xwj2uTPeZYv7KC2lg4aiCX9r97N5VGoaFEY_EjB7QbZhLZR3YuamKgYDHX18-Yu3nlkDAePQkfVYWhrMepPDFSQ-2BLCgSFzgceCVocg0LBPnBoZ7BKDiojGRu4xgrK2chcu9vGa9pMYaiz0GQY' },
+        { name: 'Lamb Karahi', desc: 'Lamb cooked in an iron wok with tomatoes, ginger and spices', price: '13.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0ugq8saUte8E2JU0uAKYubFMZrqAItZ2gyGc4Q03g9vdksIdwT_yJTaJ3qH5m3PCVBFa-Cf9Tsc00n8vLgp25MSirynTJRrSaAP5XtRWPI4ogErg2jYWetFIDIlOaqzPunsPSVKVht_gvnon2p9Sq61tn4_eC499ZxyCpsQvC2ujyrE_WRPMBMZqSIfNENL2LvEaeNa44ZvWVgln_SksUHSoh4yvZqrkYax1Z3fAEsFbL6B0KfUoAn3iQUM' },
+        { name: 'King Prawn Masala', desc: 'Tiger prawns in a rich onion and tomato masala sauce', price: '15.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0ug7XMl7MJmOCrzSbD_ylGhivPZ51B9cdCnF_J9YxhDkkUovp1tsH1kLLNaLHUqrAfzaYQJmcXw1XRsop-ayUbZB6sSigTPXAwxnnLYPhTQBnEU4Bx9hOybDjA_1gBz96pfeLpu7j1xW-Dqp3nFr2zFMRwp-3A3ie6xNPi5_MPqXGeh2dkiKlRH5dej5MuQdoeu27g9ETm3HkAVX5pNUd_AbgAx6wBFUiY5lHSroXc0Eu944-HGSVYoHoj0' },
+        { name: 'Chicken Korma', desc: 'Chicken in a mild, aromatic sauce of coconut and almonds', price: '11.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uiO159LI_gLS2yjcNzEnxVv5pmwNNP9u0Ton3KJq-d1XG6i208xElT5kqMPYG4RCjFCtaWK1y9IfKPp9h_WF1A1HScdZvfz5TerKMnH2Q0-fDUGLJ3C7Wq9IopPtjcEoaCsGaOIZ4mmEe3xZuSwxvVkLZFKVnx1zYY9AfL0zei_5pL-euglMLYyjTYefGKL8_inGlQ5Zbz09ejRqVu5UVyz3LT0XQJavTiOUJtetCjjwTGixkJpBrcNB_Y' },
+        { name: 'Vegetable Madras', desc: 'Mixed seasonal vegetables in a hot and tangy curry sauce', price: '9.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uik6ygCAPxyQhwkFKzULymUAojViMk0SLllkUy6qK2M4q2Yga1RzAOUhfaf32L4T2g3rSesO-GjZSi34DvLxH0Cd02m-tQmpj93Cr5t0R4chuxQSWh9q9Jok8aw0VYvgJCo8XHrWhFP5mNo0_1_dj5-5-dHlPPRV4LEvm-tf0HlpQCk4ZJ-Ddmj8HE4Vjakr4hCo2tFd3P705dBUDMi4lHBecsIstGKr-zw_MrxvI3S2bCVslArBywlK28', tag: 'V' }
+      ]
+    },
+    tandoori: {
+      badge: 'Clay Oven',
+      title: 'Tandoori Grill',
+      items: [
+        { name: 'Tandoori Chicken (Half)', desc: 'Classic marinated chicken roasted on the bone in clay oven', price: '10.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0ui8DC69dfv40d-Y7cMGc6try4ccIYpD99Fvjo9xUEds1unX5PKo7ln4XOPFUsTgu4iNBxsPH2E9gWmUxTVrweyxxDRSS0tPlt9oQbG3cg25gkk3cPjFHwHshmJyh6FVk8V3j8W6PVJz5UOmcfdyFB2J6VX1gNINAdneaEh17S1E8r5JhIEgGY7lSWuxzRkYIu2Uuy_eS4J3JYko8leflq4zHOo3aBPpikkSBnEdLTYYEst2cdNoQ6_6lw' },
+        { name: 'Chicken Tikka', desc: 'Boneless chicken marinated in yoghurt and tandoori spices', price: '11.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0ui4KXeDuAraDcnBTjTt3DQ0BpYRkQSDqvXcmjGl_VjnGe1kg2bbYVOM9ib2QjSwTgG4SNhviNwR55bsqweiBsBLmXxdN7Pgq9ccCdY0shWFY5Ttv2MqVkAZH_s_UqbInx2sBAuA6gKDqYr_bGIi_THy1cNbxH3bW8YTOw2FjuQH5KxesZO6QK-zwBpxwb0R4yqTzovyRhdkJicWOWsN_JkSOhJsOp7UUal22MSuRO3cN8_Z_PUXKT2zH3k' },
+        { name: 'Lamb Chops', desc: 'Tender lamb cutlets marinated in aromatic spices, chargrilled', price: '14.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uhWr4C08BxFjsXmoaHpZ_W_BZb2GXNA-DQXc5i0Oyhaj56iCnlaU7S-4LNZ03cOmEJmGHtHI1gHnA9_VimMHijxDQSVbh1k4uiyDWNfmdOhwcS-nYWKoJBoZdeFEYUDNlzmzK_IIr5s8x2krbL8-uXxamsTaw3k68eubCgWrNpMVenK8PicZVdDQY4fwT1gIOVnJO-b3SAWfIXQevXxSRY7dc4JLm0OLTu-gp2MmH0egmvVpEk_IOPXvg' },
+        { name: 'Seekh Kebab', desc: 'Spiced minced lamb skewers cooked over charcoal flame', price: '11.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0ugJcDWhjpx8MWv5lTOs2aLCeoa-zTx9X_kd0I8rtTUJHAK-kM0rVEojF83hFCvfe6_VAusw1P1GQtwPmdUOMFmlmk6JFgYS1hY-R34CHrTO2hwby3ifS696r5PCPpZDta3H7IAmsMEazplYBfNWHUin1vRh9lXrmLHJJIb-boqOh-Oi9HMYl2w5PI8S13d89xWmctkIbcMpbSPFZ0vleh5RL5GWLI9qSCby9il5P1M54ph5ryp1nQydyIE' },
+        { name: 'Fish Tikka', desc: 'Salmon fillet marinated in ajwain and turmeric, tandoor-roasted', price: '13.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0uiTJnS8lOlUY0lLrBqIiITOI2516BAYk-ukdBthCOhtaNXvJ8uB-xicPjKow-G-EzTDnIC2lihskBR9aMT1bXitJ6wuRy1nYpZaRKXWMAd1z9e81KK9rKEAmpSKbQOLaEyaT_8DNOBprWZRwbC23jkU8OHXCX4XgaOEyX7YQ9d2CC1s0Bay9LDauP4s6Opy286YC5-h5d2C3R-EbXq-oxnyPfYkcNsLojXbs19X0f3ySfU5KGMVwJ8sd6I' },
+        { name: 'Paneer Tikka', desc: 'Cottage cheese cubes marinated with peppers and onions', price: '10.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0ugmpsM8f6ctMp1F-8P9B2y_lo9M0sSZMT34tGYCVxqiFPlcJphcfXFYqBUR8XHq1mT_sG8EhYrCIEpNVPr_PIPnKmcR4Z_xSIl0yDwvwribtOGo69KrgM9rTala_UEOfIFfErEOsytS4_1cnQ8WzfipTRzQdv7zDqY43nArX-MizdQU6Cglb3zosM9-3zkYlho36sXowE6ow3B7_cOS1xHkYStUvVJmuDgW1Dit0eQdfzQMHWO6Zdw2kpc', tag: 'V' },
+        { name: 'King Prawn Tandoori', desc: 'Jumbo prawns marinated in garlic, ginger and chilli', price: '15.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uisbL8sUpROB2oQARDbN-MoMMRTxZ8a1PmET1cWv5sie0FQ5y_H6SOML01Cwry71QU_b-pazzF4Aw3j4_2yiq2Wv4sJVDhYuCYwGEYIPTHggxeannj46lxiGhQ4AcwJFXQ7tuM42vAb73XdsDfhtvos-yKNvwTjiswBjeTmeVdEOs5oOIIVGe4V4VZb3I8SKkN0Y-VLs6aaxMXk24DbKQbYW22eKfqG5hWWBraYdzJuwES9kglBThMIQ1A' },
+        { name: 'Mixed Grill', desc: 'Selection of tandoori chicken, lamb chop, tikka and seekh kebab', price: '16.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0ujEzaZVvOCXa4wNdSJHlySwiNvYTnIjWfhG4euHNRW5YSwQZJhMzZy8zhcn-5UeIuON36lXVrU6X400vFHUaxevzKgAJrrmy9hwXf0kliOiDtqIh1vrzqZMDLClzqDhhCAG9pFL-P5CKoInrzLQgiqIv9mXOhv9BjQxS4bwjoMIn8Wh7k8VbFaPEuxwy4mhHWFsqmpBRv_XtIACRD2OW-Q7mRQlLHnxS29hRTjPrAFS99WW4laAUcdCUME' }
+      ]
+    },
+    breads: {
+      badge: 'Breads',
+      title: 'Naans & Breads',
+      icon: '🫓',
+      items: [
+        { name: 'Plain Naan', desc: 'Soft leavened bread baked in the tandoor', price: '2.75', img: 'https://lh3.googleusercontent.com/aida/AP1WRLuju2-FoJR32br3SZciJC1zgk4HFytPtdwNY4KFoN4QH8Hte2SdzL7CM-nztgWFxawYgknSDP-AHzuXjnEY9thcWodEo1JIyGZX1iNyPVYRBcAwySatae5Kvz7kWJEDLY8xng8y8gN4_RD0xVKBxnGZykA0Y4rf5ibxRJ02UklOx_a-qjbQU2_F3mWuZILH4MGKhmvAHDbLYoz4ZBqirBQbIuyItUX-PC2LGE4n8BayCjen8JWrVP0Qsfk', tag: 'V' },
+        { name: 'Garlic Naan', desc: 'Naan brushed with fresh garlic and coriander butter', price: '3.25', img: 'https://lh3.googleusercontent.com/aida/AP1WRLs95LWOXMNdcWoe1KmjWGaZFhlEnJMT77BK0xPu4FiBKhfQADHCrI1z_3X2pJ3C9a5xbIpTzUlvWt8M1wmuP1wZmCaGJBxpax5BZkvoSgTLEOSNZ7uKpriJ0c98J0EdqKn0mjo0AqiA5ZqYdss_Hc-8cIJ7wpr_7nzKEHy27MTmnBkYJ0C7qn3mSsrerwgtJVluO3PUWh3BQ1lvn3iShAQLCmrssL43eUbmbkWNc_AQPE5KiYc9tbKX3Lo', tag: 'V' },
+        { name: 'Peshwari Naan', desc: 'Sweet naan filled with almonds, sultanas and coconut', price: '3.50', img: 'https://lh3.googleusercontent.com/aida/AP1WRLvH9QQY18ckBmbWe98QJgMXk5b1ypUB5LmvzwTJ3sh5F3CnNKBLh3FRb9HMkBtKybCOPn3qik7Fl3NlOISFsI2fc2hY_sJy3YNLuysiQNK4I6az7_8zqi5Sn2eg8wEALJZQKBHZMnAFtPk747KVF5gpc9FivS3aBcAcu5mVvmHcOa8EYtp9uZ7xSjgllc3ts76yDkmiQFMMOn_4fx1Ak3vUuYEbdpq_VqJDrnQxG7qoDQIoBs1jR1r0pVs', tag: 'V' },
+        { name: 'Keema Naan', desc: 'Naan stuffed with spiced minced lamb', price: '3.50', img: 'https://lh3.googleusercontent.com/aida/AP1WRLvE9sjrgmpuQge7QrSclARkYP8eDgqeweJDBbixPgLSdMyYtDfNoNm7F7OGRmJBXhgGCMEzAPl0JU6tlvkZYfbd-e2lkfoCqV9WsCaIiaCa-hDmbmNVvmqALfPf7NrKThzH--Fell43Rfl4jPVLilut7uXsQynW_c_hbc7oc0DvHZ4ce6sI4zwhEHXiTLCFJjuqFsgYO4UqRbeHdOj4KKeSVTqwU4plQoQ3AoSpw2typ3W03ElOAfFhZg' },
+        { name: 'Cheese Naan', desc: 'Naan filled with melted mozzarella and cheddar cheese', price: '3.50', img: 'https://lh3.googleusercontent.com/aida/AP1WRLtUUGPpleCHLdhCFeJtqtLPG2mtssTtMM76S-xr0VtOYFAKV_VkcOup3D5F633aYOxpqJzyv7jtBuIzO140YCd5Z3MqWaius8VQKMx1XoJHyntZSlAMhVV5-QO2EGSqJta_NEwT--0OP-zD3kC6wXSEEv3BqVh6ut3nNbzYi_RK1MU8f2hwfYV64G7k_-5sJInU97MyftGVwK6SVyYGMizFDBrmebxRcC1S9LWdWz9sEmavSP16kt5Olvs', tag: 'V' },
+        { name: 'Tandoori Roti', desc: 'Thin wholemeal unleavened bread baked in clay oven', price: '2.25', img: 'https://lh3.googleusercontent.com/aida/AP1WRLs9vcj-dvxTrFZgOBxsSmHnupuacb4DR7OF-27fdOiRZrWa-KXCgxjO_nON-zKLGLOr7LfKeD1ATNwuP7Pg77SVETlkKG9a0Ww5YS3ZkRXrX8XbyWzd_JPmRIEIgHk4dgtT6WJ6AGkV_rRKQlvwZTDxpR2tDayMOlDxT9CTmqpsg_EcPRAnjfilYqumMUEFM_rC1_48XsLECMa3aADI5oSoyKeDz-hVEZOYaF_u4KE_wumIsTMbUfogokI', tag: 'V' },
+        { name: 'Lachha Paratha', desc: 'Flaky layered wholemeal bread with a buttery finish', price: '3.25', img: 'https://lh3.googleusercontent.com/aida/AP1WRLs8wZo3O3j717bEV0LxfpWwQ417_uFMeSMGbIIaB69CWhmVPLPjfcRISfYQw1onq6pq5I4E3azdSbWNRW8tZglnVB1YsK7pU4A1F2_pUmBj-xCzcXaO5OucWKmNHmcguipO3CJvxFKqfao6Q3RRqWj6xFF0fOPCaRXjj_88UidwU_VTJhU1dMaCF33LOMqyW19KEbutSIIuN_cm-ORsKqkP_AX9xHTHUmAKKcijEsxLqhlKfQD9lUPXvs4', tag: 'V' },
+        { name: 'Kulcha', desc: 'Stuffed naan with onion and fresh coriander filling', price: '3.25', img: 'https://lh3.googleusercontent.com/aida/AP1WRLtYpNJl66HTL11RFPKNK35HIM_cc4dNsaCZNKYfR_FVE-TxUB1aUZHjgeM1JfK7H8tfqHTRbTprUznt9Nbk2ovMdDZsQj4lqMvhFqN5JBmYMh0eIZITDTQjqLRxltFhW58cKXfKxp0v1wqtRIzDnmCXjq76RfD-ut0fQ0g7wOh8qmk3icvXcGZK6bGLB8MTODF1OEfH-VSCUQDS6fNHmHe_D338VLI232bgqO1YOoORpda3UnHNbHnhAhk', tag: 'V' }
+      ]
+    },
+    desserts: {
+      badge: 'Sweets',
+      title: 'Desserts',
+      icon: '✦',
+      items: [
+        { name: 'Gulab Jamun', desc: 'Golden milk dumplings soaked in warm rose-cardamom syrup', price: '5.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0uh4U03ApMH778G7EKM-W2wRW3ySoAptSRp4eIqMdnYB0gqSkJE6T25HxZ6XXqsQSeisDLM0YxZxBaO2glUGX1PO6mER74cBOM1uw6W-PVhkJYjj0VOF4pcL43A11KBXnh6FQLONSb2GM5LoBL52GVd1Z8AbllbbSSlLn-f_CVsM_xTnuqNOmgOJ3wfAi9HbJxSbf5HurXuhyNXBSd7o5iqWwJOZlx4nl1oBOICS3MOFua-9S7A87xjQ9A', tag: 'V' },
+        { name: 'Rasmalai', desc: 'Soft cottage cheese patties in sweetened saffron milk', price: '5.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uigaEjsyh_zzbrcbARJ4XeWFmu7Tr3yCfNshEpQjGtlz9KpqnUPbhWCcQsGgoHC-sqmu5G1fQp6i9-ebVQkSLawfOa6360V8a32aOcMgcnoICklUWYdGQzNJIpcNwyCyjhhDxBaYWpQzdbl-Ie4n4IpnbMfpE5MhCnFRFGv5EAd-TX_4LieW3xxJ4ZHQAGwHT5cTnAOndkWQuxHWQPP6ywwWsDcJ4KlmQfKgAQwXR3i0iCVOlSmyTp4Qjc', tag: 'V' },
+        { name: 'Mango Kulfi', desc: 'Traditional Indian ice cream with Alphonso mango', price: '5.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0uhM5FHJgJg5F77fThssoBRB0pfWwPyWxn8aL6TZfWhD0vABZTvjGVtDVc0q29Mw4iITF24WosWPzD1PE72nBSIYZ2hX0T57Pouq4vn5Ua4QAvdF9BEosLy0nh9WplA3s50VcluSTT63lH5MOQExcQPNkMuGatQElL1HUlt5_21oP7pCF6zKGqrYFPlZWpFXBiLj3_8Wp_vSjhlp_kUW-qGYfpUaysOUUrtQdxr2_VRIHnwVShH4rqg7fIo', tag: 'V' },
+        { name: 'Kheer', desc: 'Creamy rice pudding with cardamom, pistachios and saffron', price: '5.25', img: 'https://lh3.googleusercontent.com/aida/ADBb0uigaEjsyh_zzbrcbARJ4XeWFmu7Tr3yCfNshEpQjGtlz9KpqnUPbhWCcQsGgoHC-sqmu5G1fQp6i9-ebVQkSLawfOa6360V8a32aOcMgcnoICklUWYdGQzNJIpcNwyCyjhhDxBaYWpQzdbl-Ie4n4IpnbMfpE5MhCnFRFGv5EAd-TX_4LieW3xxJ4ZHQAGwHT5cTnAOndkWQuxHWQPP6ywwWsDcJ4KlmQfKgAQwXR3i0iCVOlSmyTp4Qjc', tag: 'V' },
+        { name: 'Gajar Ka Halwa', desc: 'Slow-cooked grated carrot dessert with milk and nuts', price: '5.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uh4U03ApMH778G7EKM-W2wRW3ySoAptSRp4eIqMdnYB0gqSkJE6T25HxZ6XXqsQSeisDLM0YxZxBaO2glUGX1PO6mER74cBOM1uw6W-PVhkJYjj0VOF4pcL43A11KBXnh6FQLONSb2GM5LoBL52GVd1Z8AbllbbSSlLn-f_CVsM_xTnuqNOmgOJ3wfAi9HbJxSbf5HurXuhyNXBSd7o5iqWwJOZlx4nl1oBOICS3MOFua-9S7A87xjQ9A', tag: 'V' },
+        { name: 'Ice Cream Selection', desc: 'Choice of vanilla, pistachio or mango sorbet', price: '4.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0ugta9rP_TlG13n-y-L7_kypwUhycd9U00u4ZOI8cQcYR7Xdkz1VdCPPYuhbH6OSFO3exADOSuvcvPjI9hTatj8poXMhCk5-ZrOrjSGfACjHHZb4sQW1MJ9GJESa7DYcS6xfM7hX5SQx5_yan2lnPUPVvfii_kolSgZ-yIkzbgQNelIEn8dcztMtx5N08P_hVxTXLKXlgLdBpwbpH2aR5H_TD9wJnzpz-2iMLAajYTISQMpXM8wPbzhAfKY', tag: 'V' }
+      ]
+    },
+    drinks: {
+      badge: 'Beverages',
+      title: 'Drinks & Lassi',
+      icon: '☕',
+      items: [
+        { name: 'Mango Lassi', desc: 'Chilled yoghurt smoothie blended with sweet Alphonso mango', price: '4.25', img: 'https://lh3.googleusercontent.com/aida/ADBb0uiDLAitbrH_ZXk7Bl-813Rz6Ud56qHKm0-dUpxWfJQvXCx_UgCAdP5LISNO2iywYs5EP_Kbf3AzUB3006tu_mUt7ngs2VFoZtC6FvVScdlgl7MVFiLDlJr32LNJyeakC9THescJHyHpOw79CdX5lPcbE46ZCmbPT2oecrFkbG3C5DwYx9BpxD5gVmRGkEfY0vCimYkkUmIos1bx94YyPmocJE_B8AIrYcxrtEaXl-euq6Wy7lcgsLhc5dA', tag: 'V' },
+        { name: 'Sweet Lassi', desc: 'Traditional creamy yoghurt drink with a hint of cardamom', price: '3.75', img: 'https://lh3.googleusercontent.com/aida/ADBb0ujoAaE9_eLqy2zvhyehQadOuoxg51IxwXE_q2as0FW1ae3zNGP1fJhTeIxA0pexbTUBB1zQhga0E2oo9KcgwRIPvBQxY3aDTarPlxVSTMiJdJO09xoc70JAh65a94VxBfeTne-1QBypVgN1ExWM3EgzYMCudXhqzp4idMbDKauSzt_gi5kakK1tQ1YwOkEzjonuHvcYdRLzktP2r8aVnnVDK8qfmRgzr76sGOTVdQ2CIs5DKx3jyoAUJw', tag: 'V' },
+        { name: 'Masala Chai', desc: 'Spiced Indian tea brewed with ginger, cardamom and cinnamon', price: '3.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0ujhdUuue1mXf_Q-jtstJMZDXzNSkQXwBWyUEe0piP0XptHUsdZeZswEcVdBWZaWjO7Y1oiB_Zt9e9BqBxEyn5Mx3Z4CBG6GaICkziPHtlb9vgQCUckRPLlU27j6TPDemwhMX2C5W15nV2hODls8jUO0xNBW33sS6vVKu98EKerzA7R_VBTozdgz2CSxXE9ZUEDHvp4OszYgDR7bS4u85-0JQKZ4nnCpf3d-qZazpcA1a_7lEgO-vMPWq-I', tag: 'V' },
+        { name: 'Rose Sherbat', desc: 'Fragrant chilled rose-petal drink with a floral finish', price: '3.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uh3H8d013n-XWsAV5VAwA8WiYu03de9vtiVyx74F-CRbKyTE4LeHYx8yJiPukkfet34SLBZbyrFhW2Qv1T5mDkn7ZGTGbdeor3SroxdPGv38cd1sjLoWUDUAzTAqGzb8ZFBrELR-aVw5XhiY4IbDNES51p28-b8a1BAeaW2kwko080E539ysU9HAeoKe_ItVtsXb058CaomloqowjArVmtalr2QBJuguW6iMEGfzOlX5vvFgVov-ofXaeM', tag: 'V' },
+        { name: 'Fresh Lime Soda', desc: 'Sparkling lime juice served sweet or salted', price: '3.50', img: 'https://lh3.googleusercontent.com/aida/ADBb0uidH32oSGJuzXb1WgYzln6yWrVLkR6UwKEZhYrSCzZqcwoIPBbQxhrtI8sqHeqBXsZiCNf4H3ySSNbi-8suOYbfDTiXH7dFJyFD0PAnnNRNLM-Me0YW1eeL4Hb1H_OF63u6NJbZJQw9CKV_EgxkkuEVUZ118lCE_9mkFi27JXe-camOwmOEyAJ4hbGPuwgADehIdOoK0MGaPjhcElPJ3dP22MwlFrIco_rqgHekAYp8ynZyXtEdniqlak4', tag: 'V' },
+        { name: 'Indian Craft Beer (Cobra)', desc: 'Premium Indian lager, 330ml bottle', price: '4.95', img: 'https://lh3.googleusercontent.com/aida/ADBb0uiUXAgwKw9swaX9S_yknUc6daalLwtSmmpII-YLbWLXx0EGBSR2o9FPYIPiJfhs8-pAn-0lu9iIh96cSUrcKaJcjO06Az4HDPa6GxlCFSNOhP8gQ90NL4JIkxA-KuELVHnvfB953p4LgYjd8wlK5E2OCPey81m0Zz4nzEactmcehXr3ptXb6jJ2E5qaOk5n13pilR3ZLQ0K_xz5KiN9GaNyhjqwMrGBmIk8k4VnmBNUXUqTQmZy4TRl-xM' }
+      ]
+    }
+  };
+
+  const categoryKeys = ['appetizers', 'curries', 'tandoori', 'breads', 'desserts', 'drinks'];
+  const modal = document.getElementById('menu-modal');
+  const backdrop = document.getElementById('menu-modal-backdrop');
+  const closeBtn = document.getElementById('menu-modal-close');
+  const grid = document.getElementById('menu-modal-grid');
+  const titleEl = document.getElementById('menu-modal-title');
+  const badgeEl = document.getElementById('menu-modal-badge');
+  const mcatWraps = document.querySelectorAll('.mcat-wrap');
+
+  function openModal(categoryKey) {
+    const data = menuData[categoryKey];
+    if (!data) return;
+
+    badgeEl.textContent = data.badge;
+    titleEl.textContent = data.title;
+    grid.innerHTML = '';
+
+    const hasImages = data.items.some(item => item.img);
+    const decorIcon = data.icon || '✦';
+
+    data.items.forEach((item, i) => {
+      const card = document.createElement('div');
+      card.className = 'menu-item-card' + (hasImages ? '' : ' text-only');
+      card.style.animationDelay = (i * 0.06) + 's';
+
+      const tagHTML = item.tag ? `<span class="menu-item-tag">${item.tag}</span>` : '';
+
+      if (hasImages && item.img) {
+        card.innerHTML = `
+          <div class="menu-item-img">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+          </div>
+          <div class="menu-item-info">
+            <div class="menu-item-top">
+              <div style="display:flex;align-items:center;gap:0.4rem">
+                <span class="menu-item-name">${item.name}</span>
+                ${tagHTML}
+              </div>
+              <span class="menu-item-price">£${item.price}</span>
+            </div>
+            <p class="menu-item-desc">${item.desc}</p>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="menu-item-icon-area">${decorIcon}</div>
+          <div class="menu-item-info">
+            <div class="menu-item-top">
+              <div style="display:flex;align-items:center;gap:0.4rem">
+                <span class="menu-item-name">${item.name}</span>
+                ${tagHTML}
+              </div>
+              <span class="menu-item-price">£${item.price}</span>
+            </div>
+            <p class="menu-item-desc">${item.desc}</p>
+          </div>
+        `;
+      }
+
+      grid.appendChild(card);
+    });
+
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  // Attach click handlers to each category card
+  mcatWraps.forEach((wrap, index) => {
+    wrap.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (categoryKeys[index]) {
+        openModal(categoryKeys[index]);
+      }
+    });
+    wrap.style.cursor = 'pointer';
+  });
+
+  // Close handlers
+  closeBtn.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', closeModal);
+
+  // ESC key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('active')) {
+      closeModal();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
